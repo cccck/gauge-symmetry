@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · Gauge Symmetry &amp; the Standard Model</title>
+<meta name="description" content="Glossary of Lie theory, gauge theory and particle physics terms used throughout the course.">
+<!-- BEGIN:head -->
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/macros.js"></script>
+<script defer src="assets/js/glossary-data.js"></script>
+<script defer src="assets/js/viz-kit.js"></script>
+<script defer src="assets/js/core.js"></script>
+<!-- END:head -->
+</head>
+<body data-chapter="reference" data-root="">
+<div class="progress" aria-hidden="true"><span></span></div>
+<!-- BEGIN:header -->
+<header class="site-header">
+  
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"><path d="M16 3.5 26.8 9.75v12.5L16 28.5 5.2 22.25V9.75z"/><path d="M16 3.5v25M5.2 9.75l21.6 12.5M26.8 9.75 5.2 22.25" stroke-width=".9" opacity=".6"/></g><g fill="var(--accent)"><circle cx="16" cy="3.5" r="2.4"/><circle cx="26.8" cy="9.75" r="2.4"/><circle cx="26.8" cy="22.25" r="2.4"/><circle cx="16" cy="28.5" r="2.4"/><circle cx="5.2" cy="22.25" r="2.4"/><circle cx="5.2" cy="9.75" r="2.4"/></g><circle cx="16" cy="16" r="3.1" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="16" cy="16" r="1.3" fill="var(--accent)"/></svg><span><span class="long">Gauge Symmetry & the Standard Model</span><small>Lie groups at work</small></span></a>
+  <nav class="chapter-nav" aria-label="Chapters"><a href="graduate/prelude.html" data-chapter-link="prelude.html"><span class="num">0</span>Prelude</a><a href="graduate/electroweak.html" data-chapter-link="electroweak.html"><span class="num">I</span>Electroweak</a><a href="graduate/strong.html" data-chapter-link="strong.html"><span class="num">II</span>Strong force</a><a href="graduate/higgs.html" data-chapter-link="higgs.html"><span class="num">III</span>Higgs mechanism</a></nav>
+  <span class="header-spacer"></span>
+  
+  <button class="icon-btn" data-action="theme" aria-label="Toggle dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></button>
+</header>
+<!-- END:header -->
+<div class="page" style="grid-template-columns: minmax(0,1fr);">
+<main id="main">
+<article class="prose" style="margin: 0 auto;">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Reference</p>
+    <h1>Glossary</h1>
+    <p class="chapter-sub">Short definitions of the mathematical and physical terms used in both tracks. Terms marked with a dotted underline in the chapters open these definitions in place.</p>
+  </header>
+  <div class="glossary-controls">
+    <input type="search" id="gsearch" placeholder="Filter terms… (e.g. root, Casimir, chirality)" aria-label="Filter glossary terms">
+    <span class="muted" id="gcount"></span>
+  </div>
+  <div id="glossary"></div>
+</article>
+</main>
+</div>
+<!-- BEGIN:footer -->
+<footer class="site-footer">
+  <p>Gauge Symmetry & the Standard Model — interactive notes on the Lie-algebraic structure of the Standard Model.</p>
+  <p><a href="index.html">Home</a> · <a href="glossary.html">Glossary</a> · <a href="conventions.html">Notation &amp; conventions</a> · Experimental values follow the Particle Data Group’s <em>Review of Particle Physics</em> · Mathematics typeset with KaTeX</p>
+</footer>
+<!-- END:footer -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var G = window.GLOSSARY || {};
+  var host = document.getElementById('glossary');
+  var cats = {};
+  Object.keys(G).forEach(function (k) { var e = G[k]; (cats[e.cat || 'Other'] = cats[e.cat || 'Other'] || []).push(k); });
+  var order = ['Groups & Lie theory', 'Representation theory', 'Geometry & topology', 'Field theory', 'Electroweak interaction', 'Strong interaction', 'Symmetry breaking & the Higgs', 'Experiment & units'];
+  Object.keys(cats).forEach(function (c) { if (order.indexOf(c) < 0) order.push(c); });
+  var html = '';
+  order.forEach(function (c) {
+    if (!cats[c]) return;
+    var keys = cats[c].sort(function (a, b) { return G[a].term.localeCompare(G[b].term); });
+    html += '<section class="gcat" data-cat="' + c + '"><h2 style="font-size:1.4rem;margin:2.4rem 0 .4rem;border-top:1px solid var(--rule);padding-top:1rem">' + c + '</h2><dl class="glossary-list">';
+    keys.forEach(function (k) {
+      var e = G[k];
+      html += '<div class="gitem" data-text="' + (e.term + ' ' + k).toLowerCase().replace(/"/g, '') + '"><dt id="term-' + k + '">' + e.term + '</dt><dd><p>' + e.short + '</p>' + (e.long ? '<p>' + e.long + '</p>' : '') + '</dd></div>';
+    });
+    html += '</dl></section>';
+  });
+  host.innerHTML = html || '<p class="muted">The glossary is empty.</p>';
+  if (window.SiteCore) window.SiteCore.renderMath(host);
+  var input = document.getElementById('gsearch'), count = document.getElementById('gcount');
+  function filter() {
+    var q = input.value.trim().toLowerCase(), n = 0;
+    host.querySelectorAll('.gitem').forEach(function (it) {
+      var show = !q || it.getAttribute('data-text').indexOf(q) >= 0 || it.textContent.toLowerCase().indexOf(q) >= 0;
+      it.style.display = show ? '' : 'none'; if (show) n++;
+    });
+    host.querySelectorAll('.gcat').forEach(function (s) { s.style.display = s.querySelector('.gitem:not([style*="none"])') ? '' : 'none'; });
+    count.textContent = n + ' term' + (n === 1 ? '' : 's');
+  }
+  input.addEventListener('input', filter);
+  filter();
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 50); }
+});
+</script>
+</body>
+</html>

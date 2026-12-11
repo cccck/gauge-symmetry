@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notation &amp; conventions · Gauge Symmetry &amp; the Standard Model</title>
+<meta name="description" content="Units, metric, normalisation and sign conventions, and reference values of physical constants used across the course.">
+<!-- BEGIN:head -->
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/macros.js"></script>
+<script defer src="assets/js/glossary-data.js"></script>
+<script defer src="assets/js/viz-kit.js"></script>
+<script defer src="assets/js/core.js"></script>
+<!-- END:head -->
+</head>
+<body data-chapter="reference" data-root="">
+<div class="progress" aria-hidden="true"><span></span></div>
+<!-- BEGIN:header -->
+<header class="site-header">
+  
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"><path d="M16 3.5 26.8 9.75v12.5L16 28.5 5.2 22.25V9.75z"/><path d="M16 3.5v25M5.2 9.75l21.6 12.5M26.8 9.75 5.2 22.25" stroke-width=".9" opacity=".6"/></g><g fill="var(--accent)"><circle cx="16" cy="3.5" r="2.4"/><circle cx="26.8" cy="9.75" r="2.4"/><circle cx="26.8" cy="22.25" r="2.4"/><circle cx="16" cy="28.5" r="2.4"/><circle cx="5.2" cy="22.25" r="2.4"/><circle cx="5.2" cy="9.75" r="2.4"/></g><circle cx="16" cy="16" r="3.1" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="16" cy="16" r="1.3" fill="var(--accent)"/></svg><span><span class="long">Gauge Symmetry & the Standard Model</span><small>Lie groups at work</small></span></a>
+  <nav class="chapter-nav" aria-label="Chapters"><a href="graduate/prelude.html" data-chapter-link="prelude.html"><span class="num">0</span>Prelude</a><a href="graduate/electroweak.html" data-chapter-link="electroweak.html"><span class="num">I</span>Electroweak</a><a href="graduate/strong.html" data-chapter-link="strong.html"><span class="num">II</span>Strong force</a><a href="graduate/higgs.html" data-chapter-link="higgs.html"><span class="num">III</span>Higgs mechanism</a></nav>
+  <span class="header-spacer"></span>
+  
+  <button class="icon-btn" data-action="theme" aria-label="Toggle dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></button>
+</header>
+<!-- END:header -->
+<div class="page" style="grid-template-columns: minmax(0,1fr);">
+<main id="main">
+<article class="prose" style="margin: 0 auto;">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Reference</p>
+    <h1>Notation &amp; conventions</h1>
+    <p class="chapter-sub">One set of conventions is used in every chapter of both tracks. When you compare with a textbook, check this page first: signs and factors of 2 are convention, not physics.</p>
+  </header>
+  <div class="chapter-intro">
+    <div class="intro-card">
+      <p class="intro-title">On this page</p>
+      <ul>
+        <li><a href="#conv-units">Units, metric and indices</a></li>
+        <li><a href="#conv-spinors">Spinors and chirality</a></li>
+        <li><a href="#conv-generators">Generators, normalisations and Casimirs</a></li>
+        <li><a href="#conv-gauge">Gauge fields and covariant derivatives</a></li>
+        <li><a href="#conv-electroweak">The electroweak theory</a></li>
+        <li><a href="#conv-higgs">The Higgs sector</a></li>
+        <li><a href="#conv-qcd">QCD and SU(3) conventions</a></li>
+        <li><a href="#conv-values">Reference values</a></li>
+      </ul>
+    </div>
+    <div class="intro-card">
+      <p class="intro-title">The conventions in five lines</p>
+      <ul>
+        <li>$\hbar=c=1$; metric $\eta=\diag(+1,-1,-1,-1).$</li>
+        <li>$U=\exp(\ii\alpha^aT^a)$ with Hermitian $T^a$, $[T^a,T^b]=\ii f^{abc}T^c$ and $\Tr(T^aT^b)=\tfrac12\delta^{ab}$.</li>
+        <li>$D_\mu=\partial_\mu-\ii gA^a_\mu T^a$ for every gauge group; in QED $D_\mu=\partial_\mu-\ii QeA_\mu$ with $e\gt0$.</li>
+        <li>$Q=T^3+Y$, so the lepton doublet has $Y=-\tfrac12$ (not $-1$).</li>
+        <li>$\gamma^5=\ii\gamma^0\gamma^1\gamma^2\gamma^3$ and $P_{L,R}=\tfrac12(1\mp\gamma^5)$.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="sec" id="conv-units">
+    <h2>Units, metric and indices</h2>
+    <p>All chapters use <span class="gloss" data-term="natural-units">natural units</span>, $\hbar=c=1$. Energy, mass, momentum, inverse length and inverse time are then measured in one unit, the GeV (see <span class="gloss" data-term="electronvolt">electronvolt</span>). Lengths and cross-sections are recovered with</p>
+    <div class="eq">$$\begin{gathered}\hbar c=0.1973\GeV\,\mathrm{fm},\qquad 1\GeV^{-1}\approx0.197\fm,\\ 1\GeV^{-2}\approx0.389\,\mathrm{mb}=3.89\times10^{8}\pb .\end{gathered}$$</div>
+    <p>Electric charges are in Heaviside–Lorentz units, so the fine-structure constant is $\alpha=e^2/4\pi$, where $e\gt0$ is the proton charge; $\alpha(0)^{-1}=137.036$ means $e\approx0.303$ at zero momentum transfer.</p>
+    <p>The metric is “mostly minus” (see <span class="gloss" data-term="metric-signature">metric signature</span>), $\eta_{\mu\nu}=\diag(+1,-1,-1,-1)$. Thus $x^\mu=(t,\boldsymbol x)$, $p^\mu=(E,\boldsymbol p)$, $p\cdot x=Et-\boldsymbol p\cdot\boldsymbol x$, and a particle on its mass shell has $p^2=E^2-\abs{\boldsymbol p}^2=m^2$. Derivatives are $\partial_\mu=\partial/\partial x^\mu=(\partial_t,\nabla)$ and $\Box=\partial_\mu\partial^\mu=\partial_t^2-\nabla^2$. Books using $(-,+,+,+)$, such as Weinberg’s <a class="cite" href="#ref-weinberg-qft2"></a> and Srednicki’s <a class="cite" href="#ref-srednicki"></a>, differ in the sign of $p^2$ (on shell $p^2=-m^2$), of contracted kinetic terms ($\tfrac12\partial_\mu\phi\,\partial^\mu\phi\to-\tfrac12\partial_\mu\phi\,\partial^\mu\phi$, while the mass term $-\tfrac12m^2\phi^2$ is unchanged), and of the relative sign of $p^2$ and $m^2$ in propagator denominators.</p>
+    <div class="table-wrap"><table class="data"><caption>Index conventions. Repeated indices are summed — Lorentz indices over one upper and one lower position, adjoint indices regardless of position.</caption>
+      <thead><tr><th>Index</th><th>Range</th><th>Labels</th></tr></thead>
+      <tbody>
+        <tr><td>$\mu,\nu,\rho,\sigma$</td><td>$0,1,2,3$</td><td>spacetime (Lorentz) components; $0$ is time</td></tr>
+        <tr><td>$i,j,k$</td><td>$1,2,3$</td><td>spatial components; also colour or doublet components where unambiguous</td></tr>
+        <tr><td>$a,b,c$</td><td>$1,\dots,\dim G$</td><td>generators and gauge fields (adjoint index): 3 for $\SU(2)$, 8 for $\SU(3)$</td></tr>
+        <tr><td>$f$</td><td>species</td><td>fermion flavours, e.g. $\sum_f$ over quarks or over all fermions</td></tr>
+      </tbody></table></div>
+    <p>The upright $\ii$ is the imaginary unit; an italic $i$ is an index. The three-index symbol has $\epsilon^{123}=+1$. The sign of the four-index symbol $\epsilon^{0123}$ differs between textbooks; it flips the sign of $\theta$ and of the right-hand side of anomaly equations, and no result in this course depends on it. We write $^*$ for complex conjugation, $^\dagger$ for Hermitian conjugation and $\bar\psi=\psi^\dagger\gamma^0$ for Dirac spinors; a bar over a bold representation label, as in $\crep3$, denotes the conjugate representation.</p>
+  </section>
+
+  <section class="sec" id="conv-spinors">
+    <h2>Spinors and chirality</h2>
+    <p>The Dirac matrices obey $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}\one$, and $\slashed a\equiv\gamma^\mu a_\mu$. We define</p>
+    <div class="eq key" id="eq-conv-gamma5">$$\begin{gathered}\gamma^5=\ii\gamma^0\gamma^1\gamma^2\gamma^3,\\ P_L=\tfrac12(1-\gamma^5),\qquad P_R=\tfrac12(1+\gamma^5),\qquad \psi_{L,R}=P_{L,R}\,\psi .\end{gathered}$$</div>
+    <p>Then $(\gamma^5)^2=\one$, $(\gamma^5)^\dagger=\gamma^5$ and $\{\gamma^5,\gamma^\mu\}=0$, and $P_L$, $P_R$ are complementary orthogonal projectors. Because $\gamma^0$ anticommutes with $\gamma^5$, the Dirac conjugate of a left-handed field is $\overline{\psi_L}=\bar\psi P_R$. Vector currents and kinetic terms therefore preserve <span class="gloss" data-term="chirality">chirality</span>, while scalar bilinears — mass terms — flip it:</p>
+    <div class="eq">$$\begin{gathered}\bar\psi\gamma^\mu\psi=\bar\psi_L\gamma^\mu\psi_L+\bar\psi_R\gamma^\mu\psi_R,\qquad \bar\psi\psi=\bar\psi_L\psi_R+\bar\psi_R\psi_L,\\ \bar\psi\gamma^\mu(1-\gamma^5)\chi=2\,\bar\psi_L\gamma^\mu\chi_L .\end{gathered}$$</div>
+    <p>When an explicit basis is needed we use the chiral (Weyl) representation of Peskin &amp; Schroeder <a class="cite" href="#ref-peskin"></a>,</p>
+    <div class="eq">$$\begin{gathered}\gamma^\mu=\begin{pmatrix}0 &amp; \sigma^\mu\\ \bar\sigma^\mu &amp; 0\end{pmatrix},\qquad \gamma^5=\begin{pmatrix}-\one &amp; 0\\ 0 &amp; \one\end{pmatrix},\qquad \psi=\begin{pmatrix}\psi_L\\ \psi_R\end{pmatrix},\\ \sigma^\mu=(\one,\boldsymbol\sigma),\qquad \bar\sigma^\mu=(\one,-\boldsymbol\sigma).\end{gathered}$$</div>
+    <aside class="note physics"><span class="note-kind">Physics</span><span class="note-title">Chirality is not helicity</span>Chirality labels the Lorentz representation of a field and is frame independent; helicity, the spin projection on the momentum, is not for massive particles. They agree only in the massless limit — a left-chiral massive fermion has a positive-helicity admixture of order $m/E$.</aside>
+    <p>The two-component <span class="gloss" data-term="weyl-spinor">Weyl spinors</span> $\psi_L$ and $\psi_R$ transform in the representations $(\tfrac12,0)$ and $(0,\tfrac12)$ of $\SL(2,\C)$; which of the two is called $(\tfrac12,0)$ is itself a convention. For massless particles chirality coincides with the sign of the <span class="gloss" data-term="helicity">helicity</span>, reversed for antiparticles: $\psi_L$ annihilates left-handed particles and creates right-handed antiparticles. The charge conjugate of a right-handed field is left-handed, so a whole generation can be written with left-handed Weyl fields $Q,u^c,d^c,L,e^c$; here $u^c$ is the left-handed antiquark field conjugate to $u_R$ and carries the conjugate quantum numbers $(\crep3,\rep1)_{-2/3}$ (<a class="secref" href="#conv-electroweak"></a>).</p>
+  </section>
+
+  <section class="sec" id="conv-generators">
+    <h2>Generators, normalisations and Casimirs</h2>
+    <h3 id="conv-generators-hermitian">Physicists’ and mathematicians’ generators</h3>
+    <aside class="note math"><span class="note-kind">Mathematics</span><span class="note-title">Why keep the $\ii$?</span>With Hermitian generators the charges of a state are real eigenvalues, exactly like quantum-mechanical observables, and Noether charges represent $T^a$ on the Hilbert space. The price is the factor $\ii$ in $[T^a,T^b]=\ii f^{abc}T^c$.</aside>
+    <p>Group elements near the identity are written $U=\exp(\ii\alpha^aT^a)$ with real parameters $\alpha^a$ and Hermitian <span class="gloss" data-term="generator">generators</span> $T^a$, normalised in the fundamental representation <a class="cite" href="#ref-georgi"></a>:</p>
+    <div class="eq key" id="eq-conv-algebra">$$[T^a,T^b]=\ii f^{abc}\,T^c,\qquad \Tr\big(T^aT^b\big)=\tfrac12\,\delta^{ab}.$$</div>
+    <p>With this normalisation the <span class="gloss" data-term="structure-constants">structure constants</span> are real and totally antisymmetric, $f^{abc}=-2\ii\Tr\big([T^a,T^b]T^c\big)$. Mathematicians work with the <span class="gloss" data-term="lie-algebra">Lie algebra</span> itself, whose elements are <em>anti</em>-Hermitian for unitary groups: $X=\ii\alpha^aT^a\in\g$ and $U=\exp X$. In the basis $X_a=-\ii T^a$ the brackets read $[X_a,X_b]=f^{abc}X_c$ — the same real numbers, without the $\ii$.</p>
+    <div class="table-wrap"><table class="data"><caption>The same objects in the two languages (for a unitary gauge group with coupling $g$).</caption>
+      <thead><tr><th></th><th>Physicists (this site)</th><th>Mathematicians</th></tr></thead>
+      <tbody>
+        <tr><td>Lie-algebra element</td><td>$\ii\alpha^aT^a$, with $T^{a\dagger}=T^a$</td><td>$X\in\g$, with $X^\dagger=-X$</td></tr>
+        <tr><td>Group element</td><td>$\exp(\ii\alpha^aT^a)$</td><td>$\exp X$</td></tr>
+        <tr><td>Basis of $\su(2)$</td><td>$T^a=\sigma^a/2$, $[T^a,T^b]=\ii\epsilon^{abc}T^c$</td><td>$X_a=-\ii\sigma^a/2$, $[X_a,X_b]=\epsilon^{abc}X_c$</td></tr>
+        <tr><td>Adjoint action</td><td>$(T^a_{\rm adj})_{bc}=-\ii f^{abc}$</td><td>$\ad_{X_a}X_b=f^{abc}X_c$</td></tr>
+        <tr><td>Connection</td><td>$A_\mu=A^a_\mu T^a$ in $D_\mu=\partial_\mu-\ii gA_\mu$</td><td>$\omega=-\ii g\,A_\mu\dd x^\mu$, $\nabla=\dd+\omega$</td></tr>
+        <tr><td>Curvature</td><td>$F=\tfrac12F_{\mu\nu}\dd x^\mu\wedge\dd x^\nu$</td><td>$\Omega=\dd\omega+\omega\wedge\omega=-\ii gF$</td></tr>
+      </tbody></table></div>
+    <h3 id="conv-generators-casimirs">Dynkin index and Casimirs</h3>
+    <p>For generators $T^a_R$ in a representation $R$ the Dynkin index $T(R)$ and the quadratic <span class="gloss" data-term="casimir">Casimir</span> $C_2(R)$ are defined by</p>
+    <div class="eq">$$\begin{gathered}\Tr\big(T^a_RT^b_R\big)=T(R)\,\delta^{ab},\qquad T^a_RT^a_R=C_2(R)\,\one,\\ T(R)\,\dim G=C_2(R)\,\dim R .\end{gathered}$$</div>
+    <p>For $\SU(N)$ the fundamental has $T_F=\tfrac12$ and $C_F=(N^2-1)/2N$; the adjoint, with $(T^a_{\rm adj})_{bc}=-\ii f^{abc}$, has $T(\mathrm{adj})=C_A=N$, i.e. $f^{acd}f^{bcd}=N\delta^{ab}$. A $\U(1)$ generator has no preferred normalisation: $Y\to\kappa Y$ together with $g'\to g'/\kappa$ changes nothing, since only the product $g'Y$ enters. That is why the factor of 2 between hypercharge conventions (<a class="secref" href="#conv-electroweak"></a>) is harmless, and why grand unification must fix the normalisation ($\sqrt{3/5}\,Y$ in $\SU(5)$).</p>
+    <div class="table-wrap"><table class="data"><caption>Group-theory constants with $\Tr(T^aT^b)=\tfrac12\delta^{ab}$ in the fundamental representation, i.e. $T_F=\tfrac12$ for every $N$; $Z(G)$ is the centre. The fundamental $\rep N$ is pseudoreal for $N=2$ and complex for $N\ge3$.</caption>
+      <thead><tr><th>Group</th><th class="num">$\dim G$</th><th class="num">rank</th><th>$Z(G)$</th><th class="num">$C_F$</th><th class="num">$C_A$</th></tr></thead>
+      <tbody>
+        <tr><td>$\SU(2)$</td><td class="num">$3$</td><td class="num">$1$</td><td>$\Z_2$</td><td class="num">$\tfrac34$</td><td class="num">$2$</td></tr>
+        <tr><td>$\SU(3)$</td><td class="num">$8$</td><td class="num">$2$</td><td>$\Z_3$</td><td class="num">$\tfrac43$</td><td class="num">$3$</td></tr>
+        <tr><td>$\SU(N)$</td><td class="num">${N^2-1}$</td><td class="num">${N-1}$</td><td>$\Z_N$</td><td class="num">$\frac{N^2-1}{2N}$</td><td class="num">$N$</td></tr>
+      </tbody></table></div>
+    <h3 id="conv-generators-su2">SU(2)</h3>
+    <p>$T^a=\sigma^a/2$ with the <span class="gloss" data-term="pauli-matrices">Pauli matrices</span>, $f^{abc}=\epsilon^{abc}$ and $\sigma^a\sigma^b=\delta^{ab}\one+\ii\epsilon^{abc}\sigma^c$. The ladder operators $T^\pm=T^1\pm\ii T^2$ satisfy $[T^3,T^\pm]=\pm T^\pm$ and $[T^+,T^-]=2T^3$. The spin-$j$ irrep has dimension $2j+1$, weights $m=-j,\dots,j$ and $C_2=j(j+1)$. The doublet is <span class="gloss" data-term="pseudoreal">pseudoreal</span>: $\sigma^2(\sigma^a)^*\sigma^2=-\sigma^a$, so $\ii\sigma^2\psi^*$ transforms like $\psi$ — the origin of $\tilde\Phi$ in <a class="secref" href="#conv-higgs"></a>.</p>
+    <h3 id="conv-generators-su3">SU(3)</h3>
+    <p>Quarks carry the generators $t^a=\lambda^a/2$, with the <span class="gloss" data-term="gell-mann-matrices">Gell-Mann matrices</span></p>
+    <div class="eq">$$\begin{gathered}\lambda^1=\begin{pmatrix}0&amp;1&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix},\qquad \lambda^2=\begin{pmatrix}0&amp;-\ii&amp;0\\\ii&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix},\qquad \lambda^3=\begin{pmatrix}1&amp;0&amp;0\\0&amp;-1&amp;0\\0&amp;0&amp;0\end{pmatrix},\\[6pt] \lambda^4=\begin{pmatrix}0&amp;0&amp;1\\0&amp;0&amp;0\\1&amp;0&amp;0\end{pmatrix},\qquad \lambda^5=\begin{pmatrix}0&amp;0&amp;-\ii\\0&amp;0&amp;0\\\ii&amp;0&amp;0\end{pmatrix},\qquad \lambda^6=\begin{pmatrix}0&amp;0&amp;0\\0&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix},\\[6pt] \lambda^7=\begin{pmatrix}0&amp;0&amp;0\\0&amp;0&amp;-\ii\\0&amp;\ii&amp;0\end{pmatrix},\qquad \lambda^8=\frac{1}{\sqrt3}\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;-2\end{pmatrix}.\end{gathered}$$</div>
+    <p>The non-zero structure constants are, up to total antisymmetry, $f^{123}=1$; $f^{147}=f^{246}=f^{257}=f^{345}=\tfrac12$; $f^{156}=f^{367}=-\tfrac12$; $f^{458}=f^{678}=\tfrac{\sqrt3}{2}$. The symmetric $d$-symbols are defined by $\{\lambda^a,\lambda^b\}=\tfrac43\delta^{ab}\one+2d^{abc}\lambda^c$. Antiquarks transform in the $\crep3$, with generators $-(t^a)^*$. Two relations are used constantly — the completeness (Fierz) identity and the colour factors:</p>
+    <div class="eq">$$\begin{gathered}t^a_{ij}\,t^a_{kl}=\tfrac12\Big(\delta_{il}\delta_{kj}-\tfrac1N\,\delta_{ij}\delta_{kl}\Big),\\ C_F=\tfrac43,\qquad C_A=3,\qquad T_F=\tfrac12\qquad(N=3).\end{gathered}$$</div>
+    <p>Weight and root conventions for $\SU(3)$ are collected in <a class="secref" href="#conv-qcd"></a>.</p>
+  </section>
+
+  <section class="sec" id="conv-gauge">
+    <h2>Gauge fields and covariant derivatives</h2>
+    <p>For a gauge group $G$ with coupling $g$, the <span class="gloss" data-term="gauge-field">gauge field</span> $A_\mu=A^a_\mu T^a$ enters through the <span class="gloss" data-term="covariant-derivative">covariant derivative</span></p>
+    <div class="eq key" id="eq-conv-D">$$\begin{gathered}D_\mu=\partial_\mu-\ii gA^a_\mu T^a,\\ \psi\to U\psi,\qquad A_\mu\to UA_\mu U^{-1}-\frac{\ii}{g}(\partial_\mu U)U^{-1},\end{gathered}$$</div>
+    <p>which guarantees $D_\mu\psi\to U\,D_\mu\psi$. Infinitesimally, for $U=\one+\ii\alpha^aT^a$: $\delta\psi=\ii\alpha^aT^a\psi$ and $\delta A^a_\mu=\tfrac1g\partial_\mu\alpha^a+f^{abc}A^b_\mu\alpha^c$. The <span class="gloss" data-term="field-strength">field strength</span> is the curvature,</p>
+    <div class="eq">$$\begin{gathered}F_{\mu\nu}=\frac{\ii}{g}[D_\mu,D_\nu]=\partial_\mu A_\nu-\partial_\nu A_\mu-\ii g[A_\mu,A_\nu],\\ F^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu+gf^{abc}A^b_\mu A^c_\nu ,\end{gathered}$$</div>
+    <p>it transforms as $F_{\mu\nu}\to UF_{\mu\nu}U^{-1}$, and the <span class="gloss" data-term="yang-mills">Yang–Mills</span> Lagrangian is</p>
+    <div class="eq">$$\Lag_{\rm YM}=-\tfrac14F^a_{\mu\nu}F^{a\mu\nu}=-\tfrac12\Tr F_{\mu\nu}F^{\mu\nu}.$$</div>
+    <p>In form language $A=A_\mu\dd x^\mu$ and $F=\dd A-\ii g\,A\wedge A$; the mathematicians’ connection and curvature are $\omega=-\ii gA$ and $\Omega=\dd\omega+\omega\wedge\omega=-\ii gF$. Parallel transport along a path $C$ is the <span class="gloss" data-term="wilson-line">Wilson line</span> $W(C)=\Pexp\big(\ii g\int_CA_\mu\dd x^\mu\big)$, path-ordered with later points to the left. Other books absorb the coupling into the field ($gA\to A$, so that $\Lag_{\rm YM}=-\frac{1}{4g^2}F^a_{\mu\nu}F^{a\mu\nu}$), or write $D_\mu=\partial_\mu+\ii gA_\mu$, which amounts to $A\to-A$ and flips the sign of the $gf^{abc}$ term in $F^a_{\mu\nu}$.</p>
+    <h3 id="conv-gauge-sm">The Standard Model gauge group</h3>
+    <p>The gauge group of the Standard Model is the product $G_{\rm SM}=\SU(3)_c\times\SU(2)_L\times\U(1)_Y$, with one coupling and one gauge field for each factor. On a multiplet the three terms of <a class="eqref" href="#eq-conv-D"></a> add up,</p>
+    <div class="eq">$$D_\mu=\partial_\mu-\ii g_sA^a_\mu t^a-\ii gW^a_\mu T^a-\ii g'YB_\mu ,$$</div>
+    <p>with every generator taken in the representation of that multiplet (zero on singlets).</p>
+    <div class="table-wrap"><table class="data"><caption>Couplings and gauge fields of $G_{\rm SM}$. The gluon potential is $A^a_\mu$, as in <a class="secref" href="#conv-qcd"></a>; where $A_\mu$ already denotes the photon (Chapter I), the gluon potential is written $G^a_\mu$.</caption>
+      <thead><tr><th>Factor</th><th>Coupling</th><th>Potential</th><th>Field strength</th></tr></thead>
+      <tbody>
+        <tr><td>$\SU(3)_c$</td><td>$g_s$</td><td>$A^a_\mu$ (${a=1,\dots,8}$)</td><td>$G^a_{\mu\nu}$</td></tr>
+        <tr><td>$\SU(2)_L$</td><td>$g$</td><td>$W^a_\mu$ (${a=1,2,3}$)</td><td>$W^a_{\mu\nu}$</td></tr>
+        <tr><td>$\U(1)_Y$</td><td>$g'$</td><td>$B_\mu$</td><td>$B_{\mu\nu}$</td></tr>
+      </tbody></table></div>
+    <p>On this site $G_{\rm SM}$ always denotes the product. Its central element $\zeta=\big(e^{2\pi\ii/3}\one_3,\,-\one_2,\,e^{2\pi\ii Y}\big)$ acts on a multiplet of triality $t$, weak isospin $T$ and hypercharge $Y$ as the phase $e^{2\pi\ii(t/3+T+Y)}$, which equals 1 for every Standard Model field (for $Q_L$, $\tfrac13+\tfrac12+\tfrac16=1$). The elements acting trivially on all fields form the cyclic group $\Z_6$ generated by $\zeta$, so the group that acts faithfully is the quotient $G_{\rm SM}/\Z_6$. Feynman diagrams see only the Lie algebra $\su(3)\oplus\su(2)\oplus\uu(1)$ and cannot tell $G_{\rm SM}$ from its quotients.</p>
+    <h3 id="conv-gauge-qed">QED and the sign of the photon field</h3>
+    <p>For a field of electric charge $q=Qe$, with $e\gt0$ and $Q=-1$ for the electron, the abelian case of <a class="eqref" href="#eq-conv-D"></a> reads</p>
+    <div class="eq">$$\begin{gathered}D_\mu=\partial_\mu-\ii qA_\mu,\qquad \psi\to e^{\ii q\alpha}\psi,\qquad A_\mu\to A_\mu+\partial_\mu\alpha,\\ \Lag_{\rm QED}=\bar\psi(\ii\slashed D-m)\psi-\tfrac14F_{\mu\nu}F^{\mu\nu}.\end{gathered}$$</div>
+    <aside class="note physics"><span class="note-kind">Physics</span><span class="note-title">The sign of $A_\mu$</span>Classical electrodynamics has $\Lag_{\rm int}=-J^\mu A_\mu$ with $A^\mu=(\phi,\boldsymbol A)$. Our convention gives $+J^\mu A_\mu$, so our $A^\mu$ is $-(\phi,\boldsymbol A)$. Nothing observable depends on this sign; it buys identical formulas for abelian and non-abelian fields.</aside>
+    <p>The interaction term is therefore $\Lag\supset qA_\mu\bar\psi\gamma^\mu\psi$; summed over fermions, $\Lag\supset eA_\mu J^\mu_{\rm em}$ with $J^\mu_{\rm em}=\sum_fQ_f\,\bar f\gamma^\mu f$, and the vertex Feynman rule is $\ii Qe\gamma^\mu$ — that is, $-\ii e\gamma^\mu$ for the electron. The electroweak covariant derivative gives exactly this for the photon. Peskin &amp; Schroeder’s QED chapters instead use $D_\mu=\partial_\mu+\ii eA_\mu$ with $e=-\abs{e}$ the electron charge <a class="cite" href="#ref-peskin"></a>: for the electron that is $\partial_\mu-\ii\abs{e}A_\mu$, the opposite sign of $A_\mu$ to ours — the classical one. From their non-abelian chapters on, they use $D_\mu=\partial_\mu-\ii gA^a_\mu t^a$, as we do.</p>
+  </section>
+
+  <section class="sec" id="conv-electroweak">
+    <h2>The electroweak theory</h2>
+    <p>The gauge group is $\SU(2)_L\times\U(1)_Y$ with couplings $g$ and $g'$ and gauge fields $W^a_\mu$ ($a=1,2,3$) and $B_\mu$. On every multiplet</p>
+    <div class="eq key" id="eq-conv-ew">$$D_\mu=\partial_\mu-\ii gW^a_\mu T^a-\ii g'YB_\mu,\qquad Q=T^3+Y,$$</div>
+    <p>with $T^a=\sigma^a/2$ on doublets and $T^a=0$ on singlets (<span class="gloss" data-term="weak-isospin">weak isospin</span>, <span class="gloss" data-term="weak-hypercharge">weak hypercharge</span>). One generation, with left-handed doublets and right-handed singlets:</p>
+    <div class="table-wrap"><table class="data"><caption>One generation and the Higgs doublet, $Q=T^3+Y$. The last column, $2Y$, is the hypercharge in the convention $Q=T^3+Y/2$ used by many other books.</caption>
+      <thead><tr><th>Field</th><th>$(\SU(3),$ $\SU(2))_Y$</th><th class="num">$T^3$</th><th class="num">$Y$</th><th class="num">$Q$</th><th class="num">$2Y$</th></tr></thead>
+      <tbody>
+        <tr><td>$Q_L=(u_L,d_L)$</td><td>$(\rep3,\rep2)_{1/6}$</td><td class="num">$\pm\tfrac12$</td><td class="num">$\tfrac16$</td><td class="num">$\tfrac23,\ -\tfrac13$</td><td class="num">$\tfrac13$</td></tr>
+        <tr><td>$u_R$</td><td>$(\rep3,\rep1)_{2/3}$</td><td class="num">$0$</td><td class="num">$\tfrac23$</td><td class="num">$\tfrac23$</td><td class="num">$\tfrac43$</td></tr>
+        <tr><td>$d_R$</td><td>$(\rep3,\rep1)_{-1/3}$</td><td class="num">$0$</td><td class="num">$-\tfrac13$</td><td class="num">$-\tfrac13$</td><td class="num">$-\tfrac23$</td></tr>
+        <tr><td>$L_L=(\nu_L,e_L)$</td><td>$(\rep1,\rep2)_{-1/2}$</td><td class="num">$\pm\tfrac12$</td><td class="num">$-\tfrac12$</td><td class="num">$0,\ -1$</td><td class="num">$-1$</td></tr>
+        <tr><td>$e_R$</td><td>$(\rep1,\rep1)_{-1}$</td><td class="num">$0$</td><td class="num">$-1$</td><td class="num">$-1$</td><td class="num">$-2$</td></tr>
+        <tr><td>$\Phi=(\phi^+,\phi^0)$</td><td>$(\rep1,\rep2)_{1/2}$</td><td class="num">$\pm\tfrac12$</td><td class="num">$\tfrac12$</td><td class="num">$1,\ 0$</td><td class="num">$1$</td></tr>
+      </tbody></table></div>
+    <p>As left-handed Weyl fields the same generation reads $Q\,(\rep3,\rep2)_{1/6}$, $u^c\,(\crep3,\rep1)_{-2/3}$, $d^c\,(\crep3,\rep1)_{1/3}$, $L\,(\rep1,\rep2)_{-1/2}$ and $e^c\,(\rep1,\rep1)_{1}$; the gauge bosons fill $(\rep8,\rep1)_0\oplus(\rep1,\rep3)_0\oplus(\rep1,\rep1)_0$. In this form the <span class="gloss" data-term="anomaly">anomaly</span> conditions are plain sums over components, e.g. $\sum Y=6\cdot\tfrac16+3\cdot(-\tfrac23)+3\cdot\tfrac13+2\cdot(-\tfrac12)+1=0$, and likewise $\sum Y^3=0$.</p>
+    <div class="callout caution"><p class="callout-title">The factor of 2 in hypercharge</p><p>Many textbooks, for example Halzen &amp; Martin <a class="cite" href="#ref-halzen-martin"></a>, write $Q=T^3+Y/2$. Their hypercharges are twice ours ($Y_{Q}=\tfrac13$, $Y_L=-1$, $Y_{e_R}=-2$, $Y_\Phi=1$) and their hypercharge term is $\tfrac{g'}{2}YB_\mu$ in place of our $g'YB_\mu$, so $g'$, $\theta_W$ and every physical prediction are the same. Halzen &amp; Martin also use the opposite overall sign, $D_\mu=\partial_\mu+\ii gW^a_\mu T^a+\ii\tfrac{g'}{2}YB_\mu$: their $W^a_\mu$, $B_\mu$, $Z_\mu$ and $A_\mu$ are minus ours, and their photon field has the classical sign discussed in <a class="secref" href="#conv-gauge-qed"></a>. Our convention is that of Peskin &amp; Schroeder <a class="cite" href="#ref-peskin"></a>. When comparing formulas, halve their $Y$.</p></div>
+    <h3 id="conv-electroweak-mixing">Mixing, couplings and currents</h3>
+    <p>The mass eigenstates and the <span class="gloss" data-term="weinberg-angle">weak mixing angle</span> are defined by</p>
+    <div class="eq">$$\begin{gathered}W^\pm_\mu=\frac{W^1_\mu\mp\ii W^2_\mu}{\sqrt2},\qquad \tan\theta_W=\frac{g'}{g},\\ \begin{pmatrix}Z_\mu\\ A_\mu\end{pmatrix}=\begin{pmatrix}\cos\theta_W &amp; -\sin\theta_W\\ \sin\theta_W &amp; \cos\theta_W\end{pmatrix}\begin{pmatrix}W^3_\mu\\ B_\mu\end{pmatrix},\end{gathered}$$</div>
+    <p>so that $e=g\sin\theta_W=g'\cos\theta_W=gg'/\sqrt{g^2+g'^2}$. With $T^\pm=T^1\pm\ii T^2$ the covariant derivative becomes</p>
+    <div class="eq key" id="eq-conv-ew-mass">$$\begin{aligned}D_\mu=\partial_\mu&amp;-\ii\frac{g}{\sqrt2}\big(W^+_\mu T^++W^-_\mu T^-\big)\\ &amp;-\ii\frac{g}{\cos\theta_W}Z_\mu\big(T^3-\sin^2\theta_W\,Q\big)-\ii eA_\mu Q ,\end{aligned}$$</div>
+    <p>and the fermion couplings are</p>
+    <div class="eq">$$\begin{aligned}\Lag_{CC}&amp;=\frac{g}{\sqrt2}\big(W^+_\mu J^{\mu+}+W^-_\mu J^{\mu-}\big),\qquad J^{\mu+}=\bar\nu_L\gamma^\mu e_L+\bar u_L\gamma^\mu V_{\rm CKM}\,d_L,\\ \Lag_{NC}&amp;=eA_\mu J^\mu_{\rm em}+\frac{g}{\cos\theta_W}Z_\mu\big(J^\mu_3-\sin^2\theta_W\,J^\mu_{\rm em}\big),\end{aligned}$$</div>
+    <p>with $J^{\mu-}=(J^{\mu+})^\dagger$, $J^\mu_3=\sum_fT^3_f\,\bar f_L\gamma^\mu f_L$ and $J^\mu_{\rm em}=\sum_fQ_f\,\bar f\gamma^\mu f$ (one generation shown in $J^{\mu+}$; sums run over all three). Each fermion couples to the <span class="gloss" data-term="z-boson">$Z$</span> as</p>
+    <div class="eq">$$\begin{gathered}\frac{g}{\cos\theta_W}\,\bar f\gamma^\mu\big(g_LP_L+g_RP_R\big)f=\frac{g}{2\cos\theta_W}\,\bar f\gamma^\mu\big(g_V-g_A\gamma^5\big)f,\\ \begin{aligned}g_L&amp;=T^3-Q\sin^2\theta_W, &amp;\qquad g_R&amp;=-Q\sin^2\theta_W,\\ g_V&amp;=T^3-2Q\sin^2\theta_W, &amp;\qquad g_A&amp;=T^3 .\end{aligned}\end{gathered}$$</div>
+    <div class="table-wrap"><table class="data"><caption>Tree-level $Z$ couplings of the fermions $f$, evaluated with $\sin^2\hat\theta_W(m_Z)=0.23122$ ($\overline{\rm MS}$), for orientation; $g_A=T^3$.</caption>
+      <thead><tr><th>$f$</th><th class="num">$T^3$</th><th class="num">$Q$</th><th class="num">$g_L$</th><th class="num">$g_R$</th><th class="num">$g_V$</th></tr></thead>
+      <tbody>
+        <tr><td>$\nu_e$, $\nu_\mu$, $\nu_\tau$</td><td class="num">$+\tfrac12$</td><td class="num">$0$</td><td class="num">$0.5$</td><td class="num">$0$</td><td class="num">$0.5$</td></tr>
+        <tr><td>$e$, $\mu$, $\tau$</td><td class="num">$-\tfrac12$</td><td class="num">$-1$</td><td class="num">$-0.2688$</td><td class="num">$0.2312$</td><td class="num">$-0.0376$</td></tr>
+        <tr><td>$u$, $c$, $t$</td><td class="num">$+\tfrac12$</td><td class="num">$\tfrac23$</td><td class="num">$0.3459$</td><td class="num">$-0.1541$</td><td class="num">$0.1917$</td></tr>
+        <tr><td>$d$, $s$, $b$</td><td class="num">$-\tfrac12$</td><td class="num">$-\tfrac13$</td><td class="num">$-0.4229$</td><td class="num">$0.0771$</td><td class="num">$-0.3459$</td></tr>
+      </tbody></table></div>
+    <p>At low energies $W$ exchange reproduces Fermi theory with $G_F/\sqrt2=g^2/(8m_W^2)=1/(2v^2)$, and the <span class="gloss" data-term="rho-parameter">$\rho$ parameter</span> $\rho=m_W^2/(m_Z^2\cos^2\theta_W)$ equals 1 at tree level.</p>
+    <h3 id="conv-electroweak-schemes">Which value of the mixing angle?</h3>
+    <aside class="note physics"><span class="note-kind">Physics</span><span class="note-title">Three couplings, one $\alpha$?</span>Tree-level couplings from $m_W$, $m_Z$ and $v$ give $\alpha\approx1/132$, the $\overline{\rm MS}$ value at $m_Z$ is $\approx1/128$, and the Thomson limit is $1/137$. The differences are radiative corrections — the running of $\alpha$ — not inconsistencies.</aside>
+    <p>$\sin^2\theta_W$ is scheme dependent already in the second decimal place (the on-shell and $\overline{\rm MS}$ values differ by about $0.008$, some 3 %): on shell, $s_W^2\equiv1-m_W^2/m_Z^2=0.2234$; in $\overline{\rm MS}$ at the $Z$ mass, $\hat s^2(m_Z)=0.23122$; the effective leptonic value from $Z$-pole asymmetries is $\sin^2\theta^{\rm lept}_{\rm eff}=0.23148$. Tree-level formulas mix these at the per-cent level, so the chapters always say which is meant. Correspondingly, the tree-level couplings derived on shell from $m_W$, $m_Z$ and $v$ are $g=2m_W/v=0.6528$, $\sqrt{g^2+g'^2}=2m_Z/v=0.7407$, $g'=0.3500$ and $e=0.3085$, while the $\overline{\rm MS}$ couplings at $m_Z$ are $\hat g=0.6518$, $\hat g'=0.3575$ and $\hat e=0.3134$.</p>
+    <h3 id="conv-electroweak-books">Comparing with Peskin &amp; Schroeder</h3>
+    <p>Peskin &amp; Schroeder <a class="cite" href="#ref-peskin"></a> use the same metric, $\gamma^5$, projectors and chiral basis, the same non-abelian covariant derivative, and in their electroweak chapter the same conventions as here: $Q=T^3+Y$ with $Y=-\tfrac12$ for the lepton doublet, $W^\pm=(A^1\mp\ii A^2)/\sqrt2$ (they write $A^a_\mu$ for our $W^a_\mu$ and $\theta_w$ for $\theta_W$), the same $Z$ and $A$, $e=g\sin\theta_w$, and $\langle\phi\rangle=(0,v/\sqrt2)^T$. The one difference to watch is the sign of the photon field in their QED chapters (<a class="secref" href="#conv-gauge-qed"></a>).</p>
+  </section>
+
+  <section class="sec" id="conv-higgs">
+    <h2>The Higgs sector</h2>
+    <p>The <span class="gloss" data-term="higgs-field">Higgs field</span> is a complex doublet with potential</p>
+    <div class="eq key" id="eq-conv-higgs">$$\begin{gathered}\Phi=\begin{pmatrix}\phi^+\\ \phi^0\end{pmatrix}\in(\rep1,\rep2)_{1/2},\qquad v=\sqrt{\mu^2/\lambda},\\ V(\Phi)=-\mu^2\,\Phi^\dagger\Phi+\lambda\,(\Phi^\dagger\Phi)^2 .\end{gathered}$$</div>
+    <p>In a fixed gauge the vacuum is $\langle\Phi\rangle=(0,v/\sqrt2)^T$; it is annihilated by $Q=T^3+Y$, which generates the unbroken $\U(1)_{\rm em}$. In <span class="gloss" data-term="unitary-gauge">unitary gauge</span> $\Phi=(0,(v+h)/\sqrt2)^T$, and</p>
+    <div class="eq">$$\begin{gathered}m_W=\tfrac12gv,\qquad m_Z=\tfrac12\sqrt{g^2+g'^2}\,v=\frac{m_W}{\cos\theta_W},\\ m_H^2=2\lambda v^2=2\mu^2,\qquad v=(\sqrt2G_F)^{-1/2}=246.22\GeV .\end{gathered}$$</div>
+    <p>Numerically, at tree level, $\lambda=m_H^2/(2v^2)=0.129$ and $\mu=m_H/\sqrt2=88.5\GeV$. The interactions of the <span class="gloss" data-term="higgs-boson">Higgs boson</span> follow by inserting $v\to v+h$:</p>
+    <div class="eq">$$\begin{aligned}\Lag\supset{}&amp;\tfrac12(\partial_\mu h)^2-\tfrac12m_H^2h^2-\lambda vh^3-\tfrac{\lambda}{4}h^4\\ &amp;+\Big(m_W^2W^+_\mu W^{-\mu}+\tfrac12m_Z^2Z_\mu Z^\mu\Big)\Big(1+\frac hv\Big)^2-\sum_fm_f\Big(1+\frac hv\Big)\bar ff ,\end{aligned}$$</div>
+    <p>so the Lagrangian contains $\tfrac{2m_W^2}{v}hW^+_\mu W^{-\mu}$, $\tfrac{m_Z^2}{v}hZ_\mu Z^\mu$, $\tfrac{m_W^2}{v^2}h^2W^+_\mu W^{-\mu}$ and $\tfrac{m_Z^2}{2v^2}h^2Z_\mu Z^\mu$ — Feynman rules $\ii\tfrac{2m_V^2}{v}\eta^{\mu\nu}$ ($hVV$) and $\ii\tfrac{2m_V^2}{v^2}\eta^{\mu\nu}$ ($hhVV$) for both $V=W,Z$ — and $-\tfrac{m_f}{v}h\bar ff$ (Feynman rule $-\ii m_f/v$). Fermion masses come from the <span class="gloss" data-term="yukawa-coupling">Yukawa couplings</span></p>
+    <div class="eq">$$\begin{gathered}\Lag_Y=-y_d\,\bar Q_L\Phi\,d_R-y_u\,\bar Q_L\tilde\Phi\,u_R-y_e\,\bar L_L\Phi\,e_R+\hc,\\ \tilde\Phi=\ii\sigma^2\Phi^*=\begin{pmatrix}\phi^{0*}\\ -\phi^-\end{pmatrix},\qquad m_f=\frac{y_fv}{\sqrt2},\end{gathered}$$</div>
+    <p>where $\tilde\Phi$ has $Y=-\tfrac12$. With three generations the $y_f$ become $3\times3$ Yukawa matrices $Y_f$ ($f=u,d,e$; not to be confused with the hypercharge $Y$); the mass matrices $M_f=Y_fv/\sqrt2=U^f_L\,\hat M_f\,U^{f\dagger}_R$ are diagonalised by unitary $U^f_{L,R}$, and the quark mismatch is $V_{\rm CKM}=U^{u\dagger}_LU^d_L$. Reference values: $y_t=\sqrt2m_t/v=0.991$ and $y_e=2.94\times10^{-6}$.</p>
+    <p><strong>Other normalisations.</strong> Some literature, notably on supersymmetry, calls $v/\sqrt2=174.10\GeV$ “$v$”; then $\langle\phi^0\rangle=v$, $m_f=y_fv$ and $m_W=gv/\sqrt2$. A quartic term written $\tfrac{\lambda'}{2}(\Phi^\dagger\Phi)^2$ has $\lambda'=2\lambda\approx0.26$ and $m_H^2=\lambda'v^2$; the form $V=\lambda(\Phi^\dagger\Phi-v^2/2)^2$ differs from ours only by a constant.</p>
+  </section>
+
+  <section class="sec" id="conv-qcd">
+    <h2>QCD and SU(3) conventions</h2>
+    <div class="eq key" id="eq-conv-qcd">$$\begin{gathered}\Lag_{\rm QCD}=-\tfrac14G^a_{\mu\nu}G^{a\mu\nu}+\sum_f\bar q_f(\ii\slashed D-m_f)q_f,\\ D_\mu=\partial_\mu-\ii g_st^aA^a_\mu,\qquad \alpha_s=\frac{g_s^2}{4\pi},\end{gathered}$$</div>
+    <p>with $G^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu+g_sf^{abc}A^b_\mu A^c_\nu$ and quarks in the $\rep3$. The CP-violating term allowed by gauge invariance is normalised as $\theta\,\frac{g_s^2}{32\pi^2}G^a_{\mu\nu}\tilde G^{a\mu\nu}$ with $\tilde G^{a\mu\nu}=\tfrac12\epsilon^{\mu\nu\rho\sigma}G^a_{\rho\sigma}$, so that $\frac{g_s^2}{32\pi^2}\int\dd^4x\,G^a\tilde G^a$ is an integer (the instanton number) for finite-action Euclidean configurations; see <span class="gloss" data-term="theta-term">θ-term</span>. Quark masses are running $\overline{\rm MS}$ masses — $m_{u,d,s}$ at $2\GeV$, $m_c(m_c)$, $m_b(m_b)$ — while $m_t$ is the directly measured mass, close to the pole mass.</p>
+    <h3 id="conv-qcd-running">The running coupling</h3>
+    <div class="eq">$$\begin{gathered}\beta(g_s)=\mu\frac{\dd g_s}{\dd\mu}=-\beta_0\frac{g_s^3}{16\pi^2}-\beta_1\frac{g_s^5}{(16\pi^2)^2}-\dots,\\ \beta_0=\tfrac{11}{3}C_A-\tfrac43T_Fn_f=11-\tfrac23n_f,\qquad \beta_1=102-\tfrac{38}{3}n_f ,\end{gathered}$$</div>
+    <p>equivalently $\dd\alpha_s/\dd\ln\mu^2=-\beta_0\alpha_s^2/4\pi-\beta_1\alpha_s^3/16\pi^2-\dots$ At one loop,</p>
+    <div class="eq">$$\alpha_s(Q^2)=\frac{\alpha_s(\mu^2)}{1+\frac{\beta_0\alpha_s(\mu^2)}{4\pi}\ln\frac{Q^2}{\mu^2}}=\frac{4\pi}{\beta_0\ln(Q^2/\Lambda^2)} .$$</div>
+    <aside class="note physics"><span class="note-kind">Physics</span><span class="note-title">$\Lambda$ is not unique</span>$\Lambda_{\rm QCD}$ depends on the scheme, the loop order and the number $n_f$ of active flavours. Inverting the one-loop formula at $\alpha_s(m_Z)=0.1180$ gives about $88\MeV$, while the FLAG 2024 value — the exact $\overline{\rm MS}$ $\Lambda$-parameter, evaluated with the five-loop $\beta$ function — is $\Lambda^{(5)}_{\overline{\rm MS}}=213\pm8\MeV$.</aside>
+    <p>Here $n_f$ counts the quarks lighter than the scale $\mu$ (“active flavours”). The <span class="gloss" data-term="pdg">PDG</span> writes $\mu^2\,\dd\alpha_s/\dd\mu^2=-(b_0\alpha_s^2+b_1\alpha_s^3+\dots)$ with $b_0=\beta_0/4\pi=(33-2n_f)/12\pi$ and $b_1=\beta_1/16\pi^2=(153-19n_f)/24\pi^2$; other books call our $\beta_0$ “$b_0$” or “$b$”. Asymptotic freedom requires $\beta_0\gt0$, i.e. $n_f\le16$.</p>
+    <h3 id="conv-qcd-colour">Colour factors</h3>
+    <p>With $C_F=\tfrac43$, $C_A=3$ and $T_F=\tfrac12$, one-gluon exchange between two colour sources in representations $R_1$, $R_2$ coupled to total colour $R$ gives the potential $V_R(r)=\tfrac12\big[C_2(R)-C_2(R_1)-C_2(R_2)\big]\alpha_s/r$: $-\tfrac43\alpha_s/r$ for a quark–antiquark singlet, $+\tfrac16\alpha_s/r$ for the octet, $-\tfrac23\alpha_s/r$ for two quarks in the $\crep3$ and $+\tfrac13\alpha_s/r$ in the $\rep6$.</p>
+    <h3 id="conv-qcd-weights">Weights, roots and labels</h3>
+    <p><span class="gloss" data-term="weight">Weights</span> are given in the basis $(T^3,T^8)$ of the <span class="gloss" data-term="cartan-subalgebra">Cartan subalgebra</span>, with $T^8=\lambda^8/2$. The colour states of a quark (antiquarks carry the negative weights) and the roots are</p>
+    <div class="eq">$$\begin{gathered}r=\Big(\tfrac12,\tfrac{1}{2\sqrt3}\Big),\qquad g=\Big(-\tfrac12,\tfrac{1}{2\sqrt3}\Big),\qquad b=\Big(0,-\tfrac{1}{\sqrt3}\Big),\\ \alpha_1=r-g=(1,0),\qquad \alpha_2=g-b=\Big(-\tfrac12,\tfrac{\sqrt3}{2}\Big),\\ \alpha_1+\alpha_2=r-b=\Big(\tfrac12,\tfrac{\sqrt3}{2}\Big).\end{gathered}$$</div>
+    <p>The six <span class="gloss" data-term="root">roots</span> are $\pm\alpha_1$, $\pm\alpha_2$ and $\pm(\alpha_1+\alpha_2)$, all of length 1 in this normalisation, and $\alpha_1$, $\alpha_2$ are the <span class="gloss" data-term="simple-root">simple roots</span>, with Cartan matrix $\begin{pmatrix}2&amp;-1\\-1&amp;2\end{pmatrix}$. Irreps are labelled by the <span class="gloss" data-term="dynkin-labels">Dynkin labels</span> $(p,q)$ of their highest weight, with $\rep3=(1,0)$, $\crep3=(0,1)$, $\rep8=(1,1)$, $\rep{10}=(3,0)$, and</p>
+    <div class="eq">$$\begin{gathered}\dim(p,q)=\tfrac12(p+1)(q+1)(p+q+2),\qquad \text{triality}=(p-q)\bmod3,\\ C_2(p,q)=\tfrac13\big(p^2+q^2+pq+3p+3q\big).\end{gathered}$$</div>
+    <h3 id="conv-qcd-flavour">Flavour SU(3) and hadronic hypercharge</h3>
+    <p>For flavour $\SU(3)$ the same matrices act on $(u,d,s)$, as the flavour generators $F^a=\lambda^a/2$. The axes of the Eightfold-Way diagrams are isospin $I_3=F^3$ and the <span class="gloss" data-term="hadronic-hypercharge">hadronic hypercharge</span></p>
+    <div class="eq">$$Y_h=B+S=\tfrac{2}{\sqrt3}\,F^8,\qquad Q=I_3+\tfrac12Y_h\quad\text{(Gell-Mann–Nishijima)},$$</div>
+    <p>with strangeness $S=-1$ for the $s$ quark. This $Y_h$ is <em>not</em> the weak hypercharge $Y$ of <a class="secref" href="#conv-electroweak"></a>: it belongs to an approximate global symmetry acting on both chiralities, and note the factor $\tfrac12$. For example, $u_R$ has $T^3=0$ and $Y=\tfrac23$, whereas the $u$ quark of either chirality has $I_3=\tfrac12$ and $Y_h=\tfrac13$. The pion decay constant is quoted as $F_\pi=92.1\MeV$, defined by $\langle0|A^a_\mu(0)|\pi^b(p)\rangle=\ii F_\pi p_\mu\delta^{ab}$ with $A^a_\mu=\bar q\gamma_\mu\gamma^5\tfrac{\tau^a}{2}q$, where $q=(u,d)$ and the Pauli matrices $\tau^a$ act on flavour; the other common convention is $f_\pi=\sqrt2F_\pi=130.2\MeV$, defined by $\langle0|\bar d\gamma_\mu\gamma^5u|\pi^+(p)\rangle=\ii f_\pi p_\mu$.</p>
+  </section>
+
+  <section class="sec" id="conv-values">
+    <h2>Reference values</h2>
+    <p>The principal numbers quoted in the chapters are rounded from the tables below; hadron masses, Higgs branching ratios, individual measurements and derived quantities (unitarity limits, lifetimes, tree-level widths) come from the same sources and are quoted where they are used. The values were checked in December 2026 against the Particle Data Group’s <em>Review of Particle Physics</em>, 2026 edition (“PDG 2026”), and its 2024 edition <a class="cite" href="#ref-pdg"></a>, CODATA 2022, the FLAG 2024 lattice review <a class="cite" href="#ref-flag"></a> and the primary papers named in the source column. When a quantity depends on a renormalisation scheme, the scheme is stated.</p>
+    <div class="table-wrap"><table class="data"><caption>Electroweak and Higgs sector.</caption>
+      <thead><tr><th>Quantity</th><th class="num">Value</th><th>Source / note</th></tr></thead>
+      <tbody>
+        <tr><td>Fermi constant $G_F$</td><td class="num">$1.1663785(6)\times10^{-5}\GeV^{-2}$</td><td>PDG 2026, from the muon lifetime</td></tr>
+        <tr><td>$v=(\sqrt2G_F)^{-1/2}$</td><td class="num">$246.22\GeV$</td><td>derived; $v/\sqrt2=174.10\GeV$</td></tr>
+        <tr><td>$\alpha(0)^{-1}$</td><td class="num">$137.035\,999\,\allowbreak177(21)$</td><td>CODATA 2022</td></tr>
+        <tr><td>$\hat\alpha^{(5)}(m_Z)^{-1}$</td><td class="num">$127.930\pm0.008$</td><td>PDG 2024, $\overline{\rm MS}$</td></tr>
+        <tr><td>on-shell $\alpha(m_Z^2)^{-1}$</td><td class="num">$\approx128.9$</td><td>derived from $\Delta\alpha^{(5)}_{\rm had}=0.02760(10)$ (PDG 2026)</td></tr>
+        <tr><td>$m_W$, world average</td><td class="num">$80.3625\pm0.0077\GeV$</td><td>PDG 2026 (LHC–Tevatron combination; excludes CDF)</td></tr>
+        <tr><td>$m_W$, CDF II</td><td class="num">$80.4335\pm0.0094\GeV$</td><td>CDF, <em>Science</em> 376, 170 (2022) <a class="cite" href="#ref-cdf-w"></a>; about 6σ above the average with its published uncertainty, almost 4σ once adjusted to the common CT18 PDF set ($80.432\pm0.016\GeV$, PDG 2026)</td></tr>
+        <tr><td>$m_W$, SM prediction</td><td class="num">$80.357\pm0.006\GeV$</td><td>PDG 2026 electroweak fit</td></tr>
+        <tr><td>$m_Z$</td><td class="num">$91.1879\pm0.0020\GeV$</td><td>PDG 2026 (Breit–Wigner mass)</td></tr>
+        <tr><td>$\Gamma_Z$</td><td class="num">$2.4955\pm0.0023\GeV$</td><td>PDG 2026</td></tr>
+        <tr><td>$\sigma^0_{\rm had}$</td><td class="num">$41.480\pm0.033\nb$</td><td>PDG 2026, with the 2019–2020 luminosity corrections (LEP 2006: $41.541\pm0.037$) <a class="cite" href="#ref-lep-z"></a></td></tr>
+        <tr><td>light neutrino species $N_\nu$</td><td class="num">$2.9963\pm0.0074$</td><td>Janot &amp; Jadach 2020 <a class="cite" href="#ref-janot"></a> (LEP 2006: $2.9840\pm0.0082$)</td></tr>
+        <tr><td>$\sin^2\hat\theta_W(m_Z)$</td><td class="num">$0.23122\pm0.00006$</td><td>PDG 2026, $\overline{\rm MS}$</td></tr>
+        <tr><td>$s_W^2\equiv1-m_W^2/m_Z^2$</td><td class="num">$0.2234$</td><td>on shell; PDG 2026 SM value $0.22342(9)$</td></tr>
+        <tr><td>$\sin^2\theta^{\rm lept}_{\rm eff}$</td><td class="num">$0.23148\pm0.00012$</td><td>measured average (SLD and LEP differ by about 3σ)</td></tr>
+        <tr><td>$\rho_0$</td><td class="num">$1.00031\pm0.00019$</td><td>PDG 2024 global fit</td></tr>
+        <tr><td>$\Gamma_W$</td><td class="num">$2.14\pm0.05\GeV$</td><td>PDG 2026 average of LEP, Tevatron and ATLAS (scale factor 1.7); SM prediction $2.090\pm0.001\GeV$</td></tr>
+        <tr><td>$m_H$</td><td class="num">$125.13\pm0.11\GeV$</td><td>PDG 2026 average; quoted as $125.1\GeV$</td></tr>
+        <tr><td>$\Gamma_H$, SM</td><td class="num">$4.10\MeV$ ($\pm1.4$ %)</td><td>LHC Higgs Cross Section WG, YR4 <a class="cite" href="#ref-yr4"></a></td></tr>
+        <tr><td>$\Gamma_H$, measured</td><td class="num">$3.0^{+1.5}_{-0.7}\MeV$</td><td>PDG 2026 (off-shell method)</td></tr>
+        <tr><td>$\lambda=m_H^2/2v^2$ and $y_t=\sqrt2m_t/v$</td><td class="num">$0.129$ and $0.991$</td><td>derived, tree level</td></tr>
+        <tr><td>Higgs self-coupling modifier $\kappa_\lambda$</td><td class="num">$-0.71\lt\kappa_\lambda\lt6.1$</td><td>ATLAS and CMS, 95 % CL, <em>Phys. Rev. Lett.</em> 137, 131803 (2026)</td></tr>
+      </tbody></table></div>
+    <div class="table-wrap"><table class="data"><caption>QCD.</caption>
+      <thead><tr><th>Quantity</th><th class="num">Value</th><th>Source / note</th></tr></thead>
+      <tbody>
+        <tr><td>$\alpha_s(m_Z)$</td><td class="num">$0.1180\pm0.0009$</td><td>PDG 2026 world average (FLAG 2024 lattice: $0.1183(7)$)</td></tr>
+        <tr><td>$\Lambda^{(5)}_{\overline{\rm MS}}$</td><td class="num">$213\pm8\MeV$</td><td>FLAG 2024; one-loop value from $\alpha_s(m_Z)$ $\approx88\MeV$</td></tr>
+        <tr><td>string tension $\sqrt\sigma$</td><td class="num">$\approx440\MeV$</td><td>conventional lattice value ($\approx0.98\GeV/\mathrm{fm}$); fits range 420–470 MeV</td></tr>
+        <tr><td>Sommer scale $r_0$</td><td class="num">$0.4701(36)\fm$</td><td>FLAG 2024 average, $N_f=2+1$ ($N_f=2+1+1$: $0.4580(73)\fm$); the value $0.472(5)\fm$ used in the chapters is FLAG’s summary of three-flavour determinations in its $\alpha_s$ section</td></tr>
+        <tr><td>string breaking distance</td><td class="num">$\approx1.22\fm$</td><td>light quarks, at $m_\pi\approx280\MeV$; Bulava et al. 2019</td></tr>
+        <tr><td>crossover temperature $T_c$</td><td class="num">$\approx155\MeV$</td><td>lattice (HotQCD, Wuppertal–Budapest)</td></tr>
+        <tr><td>pion decay constant $F_\pi$</td><td class="num">$92.1\pm0.8\MeV$</td><td>PDG 2026; $f_\pi=\sqrt2F_\pi=130.2\pm1.2\MeV$</td></tr>
+        <tr><td>condensate $\Sigma^{1/3}$, $\Sigma=-\langle\bar qq\rangle$</td><td class="num">$272(5)\MeV$</td><td>FLAG 2021, $\overline{\rm MS}$ at $2\GeV$</td></tr>
+        <tr><td>neutron EDM $\abs{d_n}$</td><td class="num">$\lt1.8\times10^{-26}\,e\,\mathrm{cm}$</td><td>90 % CL, Abel et al. 2020 <a class="cite" href="#ref-nedm"></a>; implies $\abs{\bar\theta}\lesssim10^{-10}$</td></tr>
+      </tbody></table></div>
+    <div class="table-wrap"><table class="data"><caption>Masses. Light-quark masses are $\overline{\rm MS}$ values at $2\GeV$.</caption>
+      <thead><tr><th>Particle</th><th class="num">Mass</th><th>Source / note</th></tr></thead>
+      <tbody>
+        <tr><td>$e$, $\mu$</td><td class="num">$0.51099895\MeV$, $105.6583755\MeV$</td><td>PDG</td></tr>
+        <tr><td>$\tau$</td><td class="num">$1776.93\pm0.09\MeV$</td><td>PDG 2026</td></tr>
+        <tr><td>$u$, $d$, $s$</td><td class="num">$2.16\pm0.07$, $4.70\pm0.07$, $92.9\pm0.7\MeV$</td><td>PDG 2026, $\overline{\rm MS}$ at $2\GeV$</td></tr>
+        <tr><td>$c$, $b$</td><td class="num">$m_c(m_c)=1.2729\pm0.0045\GeV$, $m_b(m_b)=4.186\pm0.006\GeV$</td><td>PDG 2026, $\overline{\rm MS}$</td></tr>
+        <tr><td>$t$</td><td class="num">$172.60\pm0.27\GeV$</td><td>PDG 2026 direct measurements (≈ pole mass within about $0.5\GeV$)</td></tr>
+        <tr><td>$p$, $n$</td><td class="num">$938.272\MeV$, $939.565\MeV$</td><td>PDG</td></tr>
+        <tr><td>$\pi^\pm$, $\pi^0$</td><td class="num">$139.570\MeV$, $134.977\MeV$</td><td>PDG 2026</td></tr>
+        <tr><td>neutrinos</td><td class="num">$m_\nu\lt0.45\eV$; $\sum m_\nu\lt0.12\eV$</td><td>KATRIN, 90 % CL, <em>Science</em> 388, 180 (2025); cosmology (Planck 2018 + BAO, model dependent); oscillations require $\sum m_\nu\gtrsim0.06\eV$</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section class="references" id="references">
+    <h2>References</h2>
+    <ol>
+      <li id="ref-weinberg-qft2">S. Weinberg, <em>The Quantum Theory of Fields, Vol. II: Modern Applications</em> (Cambridge University Press, 1996).</li>
+      <li id="ref-srednicki">M. Srednicki, <em>Quantum Field Theory</em> (Cambridge University Press, 2007).</li>
+      <li id="ref-peskin">M. E. Peskin and D. V. Schroeder, <em>An Introduction to Quantum Field Theory</em> (Addison-Wesley, 1995).</li>
+      <li id="ref-georgi">H. Georgi, <em>Lie Algebras in Particle Physics</em>, 2nd ed. (Perseus Books, 1999).</li>
+      <li id="ref-halzen-martin">F. Halzen and A. D. Martin, <em>Quarks and Leptons: An Introductory Course in Modern Particle Physics</em> (Wiley, 1984).</li>
+      <li id="ref-pdg">F. Takahashi et al. (Particle Data Group), <em>Review of Particle Physics</em>, <em>Int. J. Mod. Phys. A</em> <strong>41</strong>, 2630011 (2026), pdg.lbl.gov; and S. Navas et al. (Particle Data Group), <em>Phys. Rev. D</em> <strong>110</strong>, 030001 (2024).</li>
+      <li id="ref-flag">Y. Aoki et al. (Flavour Lattice Averaging Group), “FLAG Review 2024,” <em>Phys. Rev. D</em> <strong>113</strong>, 014508 (2026), arXiv:2411.04268.</li>
+      <li id="ref-cdf-w">T. Aaltonen et al. (CDF), “High-precision measurement of the W boson mass with the CDF II detector,” <em>Science</em> <strong>376</strong>, 170 (2022).</li>
+      <li id="ref-lep-z">ALEPH, DELPHI, L3, OPAL and SLD Collaborations, LEP Electroweak Working Group, SLD Electroweak and Heavy Flavour Groups, “Precision electroweak measurements on the Z resonance,” <em>Phys. Rept.</em> <strong>427</strong>, 257 (2006).</li>
+      <li id="ref-janot">P. Janot and S. Jadach, “Improved Bhabha cross section at LEP and the number of light neutrino species,” <em>Phys. Lett. B</em> <strong>803</strong>, 135319 (2020).</li>
+      <li id="ref-yr4">LHC Higgs Cross Section Working Group (D. de Florian et al.), “Handbook of LHC Higgs Cross Sections: 4. Deciphering the Nature of the Higgs Sector,” CERN Yellow Reports: Monographs, CERN-2017-002-M (2017), arXiv:1610.07922.</li>
+      <li id="ref-nedm">C. Abel et al., “Measurement of the Permanent Electric Dipole Moment of the Neutron,” <em>Phys. Rev. Lett.</em> <strong>124</strong>, 081803 (2020).</li>
+    </ol>
+  </section>
+</article>
+</main>
+</div>
+<!-- BEGIN:footer -->
+<footer class="site-footer">
+  <p>Gauge Symmetry & the Standard Model — interactive notes on the Lie-algebraic structure of the Standard Model.</p>
+  <p><a href="index.html">Home</a> · <a href="glossary.html">Glossary</a> · <a href="conventions.html">Notation &amp; conventions</a> · Experimental values follow the Particle Data Group’s <em>Review of Particle Physics</em> · Mathematics typeset with KaTeX</p>
+</footer>
+<!-- END:footer -->
+</body>
+</html>

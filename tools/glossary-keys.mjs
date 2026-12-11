@@ -1,0 +1,80 @@
+// Registry of glossary keys. Page authors reference them as
+//   <span class="gloss" data-term="cartan-subalgebra">Cartan subalgebra</span>
+// and site/assets/js/glossary-data.js must define every key listed here (check.mjs enforces
+// that every key USED on a page is defined). Categories drive grouping on glossary.html.
+export const GLOSSARY_KEYS = {
+  'Groups & Lie theory': {
+    'group': 'Group', 'abelian': 'Abelian group', 'subgroup': 'Subgroup', 'normal-subgroup': 'Normal subgroup',
+    'quotient-group': 'Quotient group', 'homomorphism': 'Homomorphism', 'isomorphism': 'Isomorphism', 'kernel': 'Kernel',
+    'center': 'Centre of a group', 'group-action': 'Group action', 'orbit': 'Orbit', 'stabilizer': 'Stabiliser (isotropy subgroup)',
+    'coset-space': 'Coset space G/H', 'direct-product': 'Direct product', 'lie-group': 'Lie group', 'matrix-lie-group': 'Matrix Lie group',
+    'unitary-group': 'Unitary group U(n)', 'special-unitary-group': 'Special unitary group SU(n)', 'orthogonal-group': 'Orthogonal groups O(n), SO(n)',
+    'lorentz-group': 'Lorentz group', 'one-parameter-subgroup': 'One-parameter subgroup', 'exponential-map': 'Exponential map',
+    'matrix-exponential': 'Matrix exponential', 'lie-algebra': 'Lie algebra', 'lie-bracket': 'Lie bracket', 'commutator': 'Commutator',
+    'anticommutator': 'Anticommutator', 'structure-constants': 'Structure constants', 'jacobi-identity': 'Jacobi identity',
+    'bch-formula': 'Baker–Campbell–Hausdorff formula', 'generator': 'Generator', 'killing-form': 'Killing form',
+    'simple-lie-algebra': 'Simple Lie algebra', 'semisimple': 'Semisimple Lie algebra', 'compact-group': 'Compact group',
+    'simply-connected': 'Simply connected space', 'double-cover': 'Double cover', 'universal-cover': 'Universal cover',
+    'hermitian': 'Hermitian matrix', 'unitary-matrix': 'Unitary matrix', 'trace': 'Trace', 'determinant': 'Determinant',
+    'eigenvalue': 'Eigenvalue and eigenvector', 'pauli-matrices': 'Pauli matrices', 'gell-mann-matrices': 'Gell-Mann matrices',
+    'quaternions': 'Quaternions', 'levi-civita': 'Levi-Civita symbol',
+  },
+  'Representation theory': {
+    'representation': 'Representation', 'irreducible-representation': 'Irreducible representation (irrep)',
+    'fundamental-representation': 'Fundamental (defining) representation', 'adjoint-representation': 'Adjoint representation',
+    'conjugate-representation': 'Conjugate representation', 'singlet': 'Singlet', 'doublet': 'Doublet', 'triplet': 'Triplet', 'octet': 'Octet',
+    'tensor-product': 'Tensor product of representations', 'direct-sum': 'Direct sum', 'schurs-lemma': 'Schur’s lemma', 'casimir': 'Casimir operator',
+    'cartan-subalgebra': 'Cartan subalgebra', 'rank': 'Rank of a Lie algebra', 'weight': 'Weight', 'highest-weight': 'Highest weight',
+    'weight-diagram': 'Weight diagram', 'root': 'Root', 'simple-root': 'Simple root', 'ladder-operators': 'Ladder (raising and lowering) operators',
+    'cartan-matrix': 'Cartan matrix', 'dynkin-diagram': 'Dynkin diagram', 'dynkin-labels': 'Dynkin labels', 'weyl-group': 'Weyl group',
+    'clebsch-gordan': 'Clebsch–Gordan decomposition', 'young-tableau': 'Young tableau', 'triality': 'Triality', 'pseudoreal': 'Pseudoreal representation',
+    'character': 'Character of a representation',
+  },
+  'Geometry & topology': {
+    'manifold': 'Manifold', 'tangent-space': 'Tangent space', 'differential-form': 'Differential form', 'fiber-bundle': 'Fibre bundle',
+    'principal-bundle': 'Principal bundle', 'associated-bundle': 'Associated vector bundle', 'section': 'Section of a bundle', 'connection': 'Connection',
+    'covariant-derivative': 'Covariant derivative', 'parallel-transport': 'Parallel transport', 'holonomy': 'Holonomy', 'wilson-line': 'Wilson line and Wilson loop',
+    'curvature': 'Curvature (field strength)', 'bianchi-identity': 'Bianchi identity', 'path-ordering': 'Path ordering', 'homotopy-group': 'Homotopy group',
+    'chern-class': 'Chern class', 'hopf-fibration': 'Hopf fibration',
+  },
+  'Field theory': {
+    'natural-units': 'Natural units', 'metric-signature': 'Metric signature', 'field': 'Field', 'lagrangian': 'Lagrangian (density)', 'action': 'Action',
+    'euler-lagrange': 'Euler–Lagrange equations', 'noether-theorem': 'Noether’s theorem', 'conserved-current': 'Conserved current',
+    'global-symmetry': 'Global symmetry', 'gauge-symmetry': 'Gauge (local) symmetry', 'gauge-transformation': 'Gauge transformation',
+    'gauge-field': 'Gauge field', 'gauge-boson': 'Gauge boson', 'field-strength': 'Field strength tensor', 'yang-mills': 'Yang–Mills theory',
+    'spinor': 'Spinor', 'dirac-equation': 'Dirac equation', 'weyl-spinor': 'Weyl spinor', 'chirality': 'Chirality', 'helicity': 'Helicity', 'parity': 'Parity',
+    'propagator': 'Propagator', 'feynman-diagram': 'Feynman diagram', 'coupling-constant': 'Coupling constant', 'renormalization': 'Renormalisation',
+    'renormalizable': 'Renormalisable theory', 'beta-function': 'Beta function', 'running-coupling': 'Running coupling', 'anomaly': 'Anomaly',
+    'unitarity': 'Unitarity', 'partial-wave': 'Partial-wave amplitude', 'cross-section': 'Cross-section', 'decay-width': 'Decay width',
+    'branching-ratio': 'Branching ratio', 'breit-wigner': 'Breit–Wigner resonance', 'effective-field-theory': 'Effective field theory',
+    'ghosts': 'Faddeev–Popov ghosts', 'gauge-fixing': 'Gauge fixing', 'polarization': 'Polarisation of a vector boson', 'degrees-of-freedom': 'Degrees of freedom',
+  },
+  'Electroweak interaction': {
+    'weak-isospin': 'Weak isospin', 'weak-hypercharge': 'Weak hypercharge', 'isospin': 'Isospin (nuclear)', 'weinberg-angle': 'Weinberg (weak mixing) angle',
+    'charged-current': 'Charged current', 'neutral-current': 'Neutral current', 'fermi-theory': 'Fermi theory', 'fermi-constant': 'Fermi constant',
+    'v-minus-a': 'V−A structure', 'ckm-matrix': 'CKM matrix', 'pmns-matrix': 'PMNS matrix', 'generation': 'Generation (family)', 'lepton': 'Lepton',
+    'neutrino': 'Neutrino', 'w-boson': 'W boson', 'z-boson': 'Z boson', 'photon': 'Photon', 'rho-parameter': 'ρ parameter',
+    'custodial-symmetry': 'Custodial symmetry', 'grand-unification': 'Grand unification',
+  },
+  'Strong interaction': {
+    'quark': 'Quark', 'gluon': 'Gluon', 'color-charge': 'Colour charge', 'flavor': 'Flavour', 'hadron': 'Hadron', 'meson': 'Meson', 'baryon': 'Baryon',
+    'color-singlet': 'Colour singlet', 'eightfold-way': 'Eightfold Way', 'strangeness': 'Strangeness', 'hadronic-hypercharge': 'Hypercharge (hadronic)',
+    'asymptotic-freedom': 'Asymptotic freedom', 'confinement': 'Confinement', 'lambda-qcd': 'Λ<sub>QCD</sub>', 'string-tension': 'String tension',
+    'lattice-qcd': 'Lattice QCD', 'chiral-symmetry': 'Chiral symmetry', 'quark-condensate': 'Quark condensate', 'theta-term': 'θ-term and the strong CP problem',
+    'instanton': 'Instanton', 'parton': 'Parton', 'jet': 'Jet', 'quark-gluon-plasma': 'Quark–gluon plasma', 'polyakov-loop': 'Polyakov loop',
+    'dimensional-transmutation': 'Dimensional transmutation',
+  },
+  'Symmetry breaking & the Higgs': {
+    'ssb': 'Spontaneous symmetry breaking', 'vacuum': 'Vacuum (ground state)', 'vev': 'Vacuum expectation value', 'vacuum-manifold': 'Vacuum manifold',
+    'goldstone-boson': 'Goldstone boson', 'goldstone-theorem': 'Goldstone’s theorem', 'pseudo-goldstone': 'Pseudo-Goldstone boson',
+    'higgs-mechanism': 'Higgs mechanism', 'higgs-field': 'Higgs field', 'higgs-boson': 'Higgs boson', 'unitary-gauge': 'Unitary gauge', 'r-xi-gauge': 'R<sub>ξ</sub> gauges',
+    'yukawa-coupling': 'Yukawa coupling', 'equivalence-theorem': 'Goldstone-boson equivalence theorem', 'elitzur-theorem': 'Elitzur’s theorem',
+    'superconductivity': 'Superconductivity', 'meissner-effect': 'Meissner effect', 'penetration-depth': 'London penetration depth', 'cooper-pair': 'Cooper pair',
+    'hierarchy-problem': 'Hierarchy (naturalness) problem', 'vacuum-stability': 'Vacuum stability and metastability', 'seesaw': 'Seesaw mechanism',
+  },
+  'Experiment & units': {
+    'electronvolt': 'Electronvolt (eV, GeV)', 'pdg': 'Particle Data Group (PDG)', 'lep': 'LEP', 'lhc': 'Large Hadron Collider (LHC)',
+    'significance': 'Statistical significance (σ)',
+  },
+};
+export const ALL_KEYS = Object.fromEntries(Object.entries(GLOSSARY_KEYS).flatMap(([cat, o]) => Object.entries(o).map(([k, t]) => [k, { term: t, cat }])));

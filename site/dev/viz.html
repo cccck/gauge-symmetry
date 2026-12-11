@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure harness (dev only)</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var t = q.get('theme'); if(!t){try{t=localStorage.getItem('theme')}catch(e){}}
+  document.documentElement.setAttribute('data-theme', t || 'light');
+})();
+</script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/macros.js"></script>
+<script defer src="../assets/js/viz-kit.js"></script>
+<script defer src="../assets/js/core.js"></script>
+<style>
+  body { padding: 0; }
+  .harness { max-width: 1040px; margin: 0 auto; padding: 24px 24px 80px; }
+  .harness h1 { font-family: var(--font-sans); font-size: 1rem; margin: 0 0 8px; }
+  .harness .ids { font-family: var(--font-sans); font-size: .8rem; display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 18px; }
+  .harness figure.viz { margin: 0 0 28px; }
+</style>
+</head>
+<body data-track="explorer" data-chapter="prelude" data-root="../">
+<!--
+  Dev harness: renders interactive figures in isolation.
+    dev/viz.html?id=weinberg-mixing                 one figure
+    dev/viz.html?id=mexican-hat&preset=chiral       with data-preset
+    dev/viz.html?id=...&theme=dark&chapter=strong   theme / accent colour
+    dev/viz.html?id=...&track=graduate              track passed to the module
+    dev/viz.html                                    all figures (gallery)
+  Not deployed (excluded in .github/workflows/deploy.yml).
+-->
+<div class="harness">
+  <h1>Interactive figure harness</h1>
+  <div class="ids" id="ids"></div>
+  <div id="figs"></div>
+</div>
+<script>
+(function(){
+  var IDS = ['lie-exp','commutator','su2-ladder','gauge-bundle','fermi-unitarity','su2-double-cover','isospin-hypercharge','anomaly-checker','weinberg-mixing','z-couplings','z-lineshape','eightfold-way','gell-mann','su3-weights','su3-tensor','running-coupling','confinement','mexican-hat','meissner','dof-counting','ew-mass-matrix','yukawa-masses','higgs-decays','ww-unitarity'];
+  var CH = {'lie-exp':'prelude','commutator':'prelude','su2-ladder':'prelude','gauge-bundle':'prelude','fermi-unitarity':'electroweak','su2-double-cover':'electroweak','isospin-hypercharge':'electroweak','anomaly-checker':'electroweak','weinberg-mixing':'electroweak','z-couplings':'electroweak','z-lineshape':'electroweak','eightfold-way':'strong','gell-mann':'strong','su3-weights':'strong','su3-tensor':'strong','running-coupling':'strong','confinement':'strong','mexican-hat':'higgs','meissner':'higgs','dof-counting':'higgs','ew-mass-matrix':'higgs','yukawa-masses':'higgs','higgs-decays':'higgs','ww-unitarity':'higgs'};
+  var q = new URLSearchParams(location.search);
+  var id = q.get('id'), preset = q.get('preset');
+  if (q.get('track')) document.body.setAttribute('data-track', q.get('track'));
+  document.body.setAttribute('data-chapter', q.get('chapter') || (id && CH[id]) || 'prelude');
+  var ids = document.getElementById('ids');
+  IDS.forEach(function (x) { var a = document.createElement('a'); a.href = '?id=' + x; a.textContent = x; ids.appendChild(a); });
+  var list = id ? [id] : IDS;
+  var host = document.getElementById('figs');
+  list.forEach(function (x) {
+    var f = document.createElement('figure');
+    f.className = 'viz narrow'; f.setAttribute('data-viz', x); f.id = 'fig-' + x;
+    if (preset) f.setAttribute('data-preset', preset);
+    f.innerHTML = '<figcaption><b>' + x + '</b>' + (preset ? ' (preset ' + preset + ')' : '') + ' — harness caption.</figcaption>';
+    host.appendChild(f);
+  });
+})();
+</script>
+</body>
+</html>

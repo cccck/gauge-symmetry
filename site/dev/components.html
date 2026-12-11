@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component gallery (dev only)</title>
+<!-- BEGIN:head -->
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script>(function(){var q=new URLSearchParams(location.search);var t=q.get('theme');if(!t){try{t=localStorage.getItem('theme')}catch(e){}}document.documentElement.setAttribute('data-theme',t||'light')})();</script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/macros.js"></script>
+<script defer src="../assets/js/glossary-data.js"></script>
+<script defer src="../assets/js/viz-kit.js"></script>
+<script defer src="../assets/js/core.js"></script>
+<!-- END:head -->
+</head>
+<body data-track="graduate" data-chapter="electroweak" data-root="../">
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="page">
+<nav class="toc" aria-label="Contents"><p class="toc-title">Contents</p><div data-toc></div></nav>
+<main id="main">
+<article class="chapter">
+<header class="chapter-head">
+  <p class="chapter-kicker">Chapter I · Graduate track</p>
+  <h1>Component gallery</h1>
+  <p class="chapter-sub">Every authoring component, rendered with the site styles. Copy the markup from the page source.</p>
+  <div class="chapter-meta"><span>For authors</span><span data-reading-time></span></div>
+</header>
+<div class="chapter-intro">
+  <div class="intro-card"><p class="intro-title">Before you start</p><ul><li>Quantum field theory at the level of a first graduate course</li><li>Manifolds, differential forms</li></ul></div>
+  <div class="intro-card"><p class="intro-title">In this chapter</p><ul><li>Why $\SU(2)_L\times\U(1)_Y$</li><li>The Weinberg angle as a rotation in the Cartan subalgebra</li></ul></div>
+</div>
+
+<section class="sec" id="demo-text">
+  <h2>Prose, margin notes and equations</h2>
+  <aside class="note math"><span class="note-kind">Mathematics</span><span class="note-title">Cartan subalgebra</span>A maximal abelian subalgebra $\h\subset\g$ consisting of semisimple elements. For $\su(2)$ it is one-dimensional, spanned by $T^3$; for $\su(3)$ it is two-dimensional, spanned by $T^3$ and $T^8$.</aside>
+  <p>The electroweak gauge group is $G=\SU(2)_L\times\U(1)_Y$ with Lie algebra $\g=\su(2)\oplus\uu(1)$. A <dfn>gauge field</dfn> is a connection $A\in\Omega^1(M;\g)$ and the curvature is the <span class="gloss" data-term="field-strength">field strength</span> $F=\dd A-\ii g\,A\wedge A$. Under a gauge transformation $U:M\to G$ we have <a class="eqref" href="#eq-gauge"></a>, and the photon is the combination that survives (see <a class="secref" href="#demo-boxes"></a> and <a class="figref" href="#fig-demo"></a>) <a class="cite" href="#ref-weinberg67"></a>.</p>
+  <div class="eq" id="eq-gauge">$$A_\mu\;\longmapsto\;U A_\mu U^{-1}-\frac{\ii}{g}\,(\partial_\mu U)\,U^{-1},\qquad F_{\mu\nu}\longmapsto U F_{\mu\nu}U^{-1}.$$</div>
+  <aside class="note physics"><span class="note-kind">Physics</span><span class="note-title">Why $v=246\GeV$</span>Muon decay fixes $G_F/\sqrt2=g^2/8m_W^2=1/2v^2$, so $v=(\sqrt2G_F)^{-1/2}\approx 246.22\GeV$.</aside>
+  <p>A key result, boxed:</p>
+  <div class="eq key" id="eq-key">$$e=g\sin\theta_W=g'\cos\theta_W,\qquad m_W=m_Z\cos\theta_W .$$</div>
+  <p>Unnumbered display math uses bare double dollars: $$\slashed{D}=\gamma^\mu D_\mu,\qquad P_{L,R}=\tfrac12(1\mp\gamma^5).$$ Aligned systems:</p>
+  <div class="eq">$$\begin{aligned} W^\pm_\mu &amp;= \tfrac{1}{\sqrt2}\left(W^1_\mu\mp \ii W^2_\mu\right),\\ Z_\mu &amp;= \cos\theta_W\,W^3_\mu-\sin\theta_W\,B_\mu .\end{aligned}$$</div>
+  <h3 id="demo-sub">A subsection</h3>
+  <aside class="note history"><span class="note-kind">History</span><span class="note-title">1967</span>Weinberg’s “A Model of Leptons” is two and a half pages long.</aside>
+  <p>Subsections are numbered automatically. Tables:</p>
+  <div class="table-wrap"><table class="data"><caption>One generation (left-handed doublets, right-handed singlets), $Q=T^3+Y$.</caption>
+  <thead><tr><th>Field</th><th>$(\SU(3),\SU(2))_Y$</th><th class="num">$T^3$</th><th class="num">$Y$</th><th class="num">$Q$</th></tr></thead>
+  <tbody><tr><td>$u_L$</td><td>$(\rep3,\rep2)_{1/6}$</td><td class="num">$+\tfrac12$</td><td class="num">$\tfrac16$</td><td class="num">$\tfrac23$</td></tr>
+  <tr><td>$e_R$</td><td>$(\rep1,\rep1)_{-1}$</td><td class="num">$0$</td><td class="num">$-1$</td><td class="num">$-1$</td></tr></tbody></table></div>
+</section>
+
+<section class="sec" id="demo-boxes">
+  <h2>Callouts, proofs and deeper dives</h2>
+  <div class="callout definition" id="def-liealg"><p class="callout-title">Lie algebra</p><p>A vector space $\g$ with a bilinear antisymmetric bracket satisfying the Jacobi identity $[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$.</p></div>
+  <div class="callout theorem" id="thm-goldstone"><p class="callout-title">Goldstone</p><p>If a continuous global symmetry $G$ of a Lorentz-invariant theory is spontaneously broken to $H$, the spectrum contains $\dim G-\dim H$ massless spin-zero particles.</p></div>
+  <details class="proof"><summary>Proof sketch</summary><p>Differentiate $V(e^{\ii\epsilon^aT^a}\phi)=V(\phi)$ twice at the vacuum $\phi_0$… <span class="qed">∎</span></p></details>
+  <div class="callout example"><p class="callout-title">$\rep2\otimes\rep2$</p><p>$\tfrac12\otimes\tfrac12=0\oplus1$.</p></div>
+  <div class="callout caution"><p>“The Higgs gives all particles their mass” is wrong: most of the proton mass is QCD binding energy.</p></div>
+  <div class="callout history"><p class="callout-title">Gargamelle, 1973</p><p>Neutral currents observed at CERN.</p></div>
+  <div class="callout intuition"><p>Think of the connection as a rule for comparing phases at neighbouring points.</p></div>
+  <div class="callout tryit"><p>Set $\sin^2\theta_W$ to $0.25$ and watch the electron’s vector coupling vanish.</p></div>
+  <div class="callout exercise"><p>Show that $[T^a,T^b]=\ii\epsilon^{abc}T^c$ for $T^a=\sigma^a/2$.</p><details class="solution"><summary>Solution</summary><p>Use $\sigma^a\sigma^b=\delta^{ab}\one+\ii\epsilon^{abc}\sigma^c$.</p></details></div>
+  <details class="deeper"><summary>Going deeper: the global structure $(\SU(3)\times\SU(2)\times\U(1))/\Z_6$</summary><p>The element $(e^{2\pi\ii/3}\one,-\one,e^{2\pi\ii Y\cdot 6/6})$ acts trivially on every field…</p></details>
+  <div class="callout summary"><ul><li>Gauge fields are connections.</li><li>Charges are weights.</li></ul></div>
+  <figure class="viz" data-viz="_example" id="fig-demo"><figcaption>An interactive figure spans the text column and the margin. Captions may contain math, $\alpha_s(Q)$.</figcaption></figure>
+</section>
+
+<section class="references" id="references">
+  <h2>References &amp; further reading</h2>
+  <ol>
+    <li id="ref-weinberg67">S. Weinberg, “A Model of Leptons,” <em>Phys. Rev. Lett.</em> <strong>19</strong>, 1264 (1967).</li>
+  </ol>
+</section>
+</article>
+</main>
+</div>
+</body>
+</html>

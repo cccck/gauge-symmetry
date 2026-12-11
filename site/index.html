@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gauge Symmetry &amp; the Standard Model — Lie groups at work</title>
+<meta name="description" content="Interactive notes on electroweak unification, the strong force and the Higgs mechanism, told through Lie groups, Lie algebras and their representations. Two tracks: graduate and explorer.">
+<!-- BEGIN:head -->
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/macros.js"></script>
+<script defer src="assets/js/glossary-data.js"></script>
+<script defer src="assets/js/viz-kit.js"></script>
+<script defer src="assets/js/core.js"></script>
+<!-- END:head -->
+<script defer src="assets/js/hero.js"></script>
+</head>
+<body data-chapter="home" data-root="">
+<!-- BEGIN:header -->
+<header class="site-header">
+  
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"><path d="M16 3.5 26.8 9.75v12.5L16 28.5 5.2 22.25V9.75z"/><path d="M16 3.5v25M5.2 9.75l21.6 12.5M26.8 9.75 5.2 22.25" stroke-width=".9" opacity=".6"/></g><g fill="var(--accent)"><circle cx="16" cy="3.5" r="2.4"/><circle cx="26.8" cy="9.75" r="2.4"/><circle cx="26.8" cy="22.25" r="2.4"/><circle cx="16" cy="28.5" r="2.4"/><circle cx="5.2" cy="22.25" r="2.4"/><circle cx="5.2" cy="9.75" r="2.4"/></g><circle cx="16" cy="16" r="3.1" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="16" cy="16" r="1.3" fill="var(--accent)"/></svg><span><span class="long">Gauge Symmetry & the Standard Model</span><small>Lie groups at work</small></span></a>
+  <nav class="chapter-nav" aria-label="Chapters"><a href="graduate/prelude.html" data-chapter-link="prelude.html"><span class="num">0</span>Prelude</a><a href="graduate/electroweak.html" data-chapter-link="electroweak.html"><span class="num">I</span>Electroweak</a><a href="graduate/strong.html" data-chapter-link="strong.html"><span class="num">II</span>Strong force</a><a href="graduate/higgs.html" data-chapter-link="higgs.html"><span class="num">III</span>Higgs mechanism</a></nav>
+  <span class="header-spacer"></span>
+  
+  <button class="icon-btn" data-action="theme" aria-label="Toggle dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></button>
+</header>
+<!-- END:header -->
+<main id="main">
+<section class="home-hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="inner">
+    <p class="kicker">Interactive notes · Mathematical physics</p>
+    <h1>Gauge Symmetry &amp; the Standard Model</h1>
+    <p class="sub">Electroweak unification, the strong force and the Higgs mechanism — told through the Lie groups, Lie algebras and representations that organise them, with interactive figures you can take apart.</p>
+    <div class="formula">${\SU(3)_c\times\SU(2)_L\times\U(1)_Y}$ ${\xrightarrow{\;\langle\Phi\rangle\;}\;\SU(3)_c\times\U(1)_{\mathrm{em}}}$</div>
+  </div>
+</section>
+
+<section class="home-section" id="tracks">
+  <h2>Two tracks, one story</h2>
+  <p>Both tracks cover the same material, in the same order, with the same interactive figures and the same section numbers — only the prose differs. You can switch track at any point with the selector in the header and land in the same section.</p>
+  <div class="tracks">
+    <div class="track-card" style="--accent: var(--acc-prelude)">
+      <span class="tag">Graduate track</span>
+      <h3>For advanced students of mathematical physics</h3>
+      <p>Dense and structural. Assumes quantum field theory at the level of a first graduate course, differential geometry and basic representation theory; emphasises bundles and connections, root systems, anomalies, global structure and the precise status of statements.</p>
+      <ul>
+        <li>Definitions, propositions and proof sketches</li>
+        <li>Geometric and representation-theoretic viewpoints throughout</li>
+        <li>Margin notes for the less standard mathematics</li>
+      </ul>
+      <a class="go" href="graduate/prelude.html">Start the graduate track →</a>
+    </div>
+    <div class="track-card" style="--accent: var(--acc-higgs)">
+      <span class="tag">Explorer track</span>
+      <h3>For the keen-minded reader building foundations</h3>
+      <p>Just as mathematical, but every step is unpacked. Assumes school algebra, a little calculus and vectors; complex numbers and matrices get reminders, and groups, Lagrangians, spinors and fields are introduced as they are needed, with worked examples and intuition before formalism.</p>
+      <ul>
+        <li>Explicit matrices and step-by-step derivations</li>
+        <li>Plenty of margin notes and “try it” prompts on the figures</li>
+        <li>Recaps at the end of every section</li>
+      </ul>
+      <a class="go" href="explorer/prelude.html">Start the explorer track →</a>
+    </div>
+  </div>
+</section>
+
+<section class="home-section" id="chapters">
+  <h2>Four chapters</h2>
+  <p>The Prelude builds the language; the three chapters apply it to the three pillars of the Standard Model.</p>
+  <div class="chapters">
+    <div class="chapter-card" style="--c: var(--acc-prelude)">
+      <span class="num">Prelude</span>
+      <h3>The Mathematics of Symmetry</h3>
+      <p>Groups and representations, Lie groups and Lie algebras, $\su(2)$ and highest weights, Noether’s theorem, and gauge fields as connections on bundles.</p>
+      <div class="links"><a href="graduate/prelude.html">Graduate</a><a href="explorer/prelude.html">Explorer</a></div>
+    </div>
+    <div class="chapter-card" style="--c: var(--acc-ew)">
+      <span class="num">Chapter I</span>
+      <h3>Electroweak Unification</h3>
+      <p>QED as a $\U(1)$ gauge theory, Fermi’s theory and its failure, Yang–Mills, chirality, anomaly cancellation, the Weinberg angle and the $Z$ resonance.</p>
+      <div class="links"><a href="graduate/electroweak.html">Graduate</a><a href="explorer/electroweak.html">Explorer</a></div>
+    </div>
+    <div class="chapter-card" style="--c: var(--acc-strong)">
+      <span class="num">Chapter II</span>
+      <h3>The Strong Force</h3>
+      <p>The Eightfold Way, colour, $\su(3)$ with its roots and weights, hadrons as colour singlets, asymptotic freedom, confinement and chiral symmetry breaking.</p>
+      <div class="links"><a href="graduate/strong.html">Graduate</a><a href="explorer/strong.html">Explorer</a></div>
+    </div>
+    <div class="chapter-card" style="--c: var(--acc-higgs)">
+      <span class="num">Chapter III</span>
+      <h3>The Higgs Mechanism</h3>
+      <p>Spontaneous symmetry breaking, Goldstone’s theorem, the abelian Higgs model and superconductors, $W$/$Z$ and fermion masses, the Higgs boson and unitarity.</p>
+      <div class="links"><a href="graduate/higgs.html">Graduate</a><a href="explorer/higgs.html">Explorer</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="home-section" id="threads">
+  <h2>Three threads that run through everything</h2>
+  <div class="roadmap">
+    <div><b>Symmetry fixes the interactions</b>Choose a compact Lie group and a representation for the matter fields; the gauge principle then fixes the form of every gauge interaction — one universal coupling for each factor of the group (its strength is measured, not predicted), the charges, and the self-interactions of the gauge bosons.</div>
+    <div><b>Representation theory is the bookkeeping</b>Charges are weights, gauge bosons live in the adjoint, hadrons are colour singlets, and colour factors and the running of couplings are fixed by Casimirs and Dynkin indices — the particle table is a table of representations.</div>
+    <div><b>The vacuum need not be symmetric</b>A symmetric law can have an asymmetric ground state. For a gauge symmetry the asymmetry appears only in a fixed gauge (<span class="gloss" data-term="elitzur-theorem">Elitzur’s theorem</span>), but its consequences are gauge invariant: masses for the $W$ and $Z$ and, through Yukawa couplings, for the quarks and charged leptons.</div>
+  </div>
+</section>
+
+<section class="home-section" id="using" style="padding-bottom: 72px;">
+  <h2>How to use these notes</h2>
+  <div class="roadmap">
+    <div><b>Interactive figures</b>Every figure is live: drag, slide and toggle. Each one is drawn on the fly from the formulas in the text and from measured reference values — nothing is a pre-drawn picture, and where a figure simplifies (the shape of the QCD flux tube, for example) it says so.</div>
+    <div><b>Margin notes &amp; glossary</b>Notes in the margin unpack non-trivial terms without breaking the flow. Dotted-underlined terms open a short definition; the full <a href="glossary.html">glossary</a> collects them all.</div>
+    <div><b>Conventions</b>Natural units, the $(+,-,-,-)$ metric and $Q = T^3 + Y$ are used everywhere. The <a href="conventions.html">conventions page</a> lists every normalisation and the reference values of the constants.</div>
+  </div>
+</section>
+</main>
+<!-- BEGIN:footer -->
+<footer class="site-footer">
+  <p>Gauge Symmetry & the Standard Model — interactive notes on the Lie-algebraic structure of the Standard Model.</p>
+  <p><a href="index.html">Home</a> · <a href="glossary.html">Glossary</a> · <a href="conventions.html">Notation &amp; conventions</a> · Experimental values follow the Particle Data Group’s <em>Review of Particle Physics</em> · Mathematics typeset with KaTeX</p>
+</footer>
+<!-- END:footer -->
+</body>
+</html>
